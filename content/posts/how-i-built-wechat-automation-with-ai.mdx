@@ -1,0 +1,223 @@
+---
+title: "一篇公众号原来要 4 小时，后来 30 分钟就能发出去"
+date: "2026-03-07"
+excerpt: "我运营一个技术公众号。一篇 2000 字的文章，以前要花掉 4 个小时：一小时刷 HackerNews 找选题，两小时写初稿，45 分钟用 HTML 画配图再截图，最后 15 分钟跟微信编辑器的排版搏斗。4 个小时就没了。这些步骤里，有多少是必须我自己做的？"
+author: "Yaqin Hei"
+tags: ["wechat", "claude-code"]
+lang: "zh"
+cover_image: /blog-covers/how-i-built-wechat-automation-with-ai.png
+---
+
+我运营一个技术公众号。一篇 2000 字的文章，以前要花掉 4 个小时：一小时刷 HackerNews 找选题，两小时写初稿，45 分钟用 HTML 画配图再截图，最后 15 分钟跟微信编辑器的排版搏斗。4 个小时就没了。这些步骤里，有多少是必须我自己做的？
+
+作为一个开发者，我对重复劳动有一种本能的过敏反应。于是我决定，把整个流程自动化掉。从第一行 Python 脚本，到后来做成一个完整产品，技术怎么选、流程怎么拆、微信的应用程序接口（API）里有多少坑、Claude Code 在开发过程中帮了什么忙，都是我自己踩出来的。如果你也在做独立开发，或者自己在运营自媒体，也许用得上。
+
+## 最早的版本，是 Obsidian 加一段 Python 脚本
+
+最早的版本非常粗糙。
+
+我的内容都在 Obsidian vault 里管理，文章写成 Markdown，文首的 `frontmatter` 里记录选题评分、发布状态这些元数据。配图不用 Figma，也不用 Canva。我发现用 HTML 加 CSS 画信息图，再用 Playwright 截图成 PNG，效果比任何在线工具都好，而且完全可编程。
+
+发布环节用一个 Python 脚本搞定：
+
+```python
+# publish-wechat.py 的核心逻辑
+def main():
+    token = get_access_token()
+    thumb_media_id = upload_thumb(token, cover_path)    # 上传封面
+    image_urls = {}
+    for key, path in image_map.items():
+        image_urls[key] = upload_image_for_content(token, path)  # 上传配图
+    html = build_html(image_urls)                        # 拼装 HTML
+    create_draft(token, thumb_media_id, html)            # 创建草稿
+```
+
+这套脚本能用，但有几个明显的问题。选题全靠手动，我得自己刷 HackerNews、Reddit、Twitter，判断哪个话题值得写。写作没有辅助，从大纲到成稿全是纯人肉。每篇文章的脚本都是硬编码，换一篇就得改路径、改图片映射、改 HTML 模板。而且只有我能用，没有用户界面（UI），别人没法上手。
+
+但这个阶段最大的收获是：我验证了整个流程是可以自动化的。微信公众号的 API 虽然坑多，但基本够用，能上传图片、能创建草稿、能通过 API 控制大部分发布流程。
+
+## 做成产品时，我把流程拆成了 14 个阶段
+
+当我决定把这套东西做成一个正经产品时，第一个问题是：怎么建模这个创作流程？
+
+一篇文章从想法到发布，其实是一条流水线。我把它拆成了 14 个阶段。先做信息监控、内容聚合和趋势分析，再做选题评估，然后一次生成多个大纲，再写成多份稿件；接着做事实核查、审稿、风格适配和语言润色；最后设计封面、生成配图、发布，直到稿子已经发出去。
+
+每个阶段都有明确的输入、输出和类型定义。给要看实现的人，核心的阶段定义是这样写的：
+
+```typescript
+// lib/pipeline/stages.ts
+export const PIPELINE_STAGES: StageDefinition[] = [
+  {
+    id: "topic_evaluation",
+    label: "Topic Evaluation",
+    labelZh: "选题评估",
+    type: "hybrid",           // auto | manual | hybrid
+    humanCheckpoint: true,    // 需要人工确认才能进入下一阶段
+    requiredFields: ["title"],
+    producesFields: ["heatScore", "matchScore", "competitionScore"],
+  },
+  {
+    id: "multi_outline",
+    labelZh: "多大纲生成",
+    type: "hybrid",
+    humanCheckpoint: true,
+    parallelCount: 3,         // 同时生成 3 个大纲供选择
+  },
+  // ... 14 个阶段
+];
+```
+
+这个设计有几个关键决策。
+
+为什么做成状态机？因为内容创作不是一个线性过程。你可能写到一半发现选题不对，想回头；也可能审稿后觉得要大改。状态机让每篇文章都有明确的“在哪个阶段”，前进、后退都有据可查。
+
+为什么要设 5 个人工检查点？AI 辅助不等于 AI 替代。选题要人确认，不然 AI 会给你推荐一堆“10 个你不知道的 Python 技巧”；大纲要人选，同时生成 3 个，挑最好的；初稿要人审，注入个人观点和真实经历；审稿要人过，做最终质量把关；发布要人点，确认排版没问题。
+
+为什么要一次出多个大纲、多份稿件？这是我从实践中学到的：让 AI 生成一个大纲然后硬改，不如让它同时生成 3 个，你从中选一个最接近自己想法的。成本几乎不变，也就是几分钱的 API 调用，但决策质量高很多。
+
+### 技术怎么选
+
+框架我选了 Next.js 15 和 React 19，因为 App Router 加上 Server Actions，全栈可以一把梭。数据库用 SQLite 加 Prisma，独立开发够用，零运维，数据就是一个文件。AI 接入用 Vercel AI 软件开发工具包（SDK），有统一的流式接口，模型供应商可以插拔。样式用 Tailwind v4，不解释。部署放在 Vercel 上，`git push` 就上线。
+
+选择和理由可以摊在下面这张表里，给要落地的人看。
+
+| 技术 | 选择 | 理由 |
+| --- | --- | --- |
+| 框架 | Next.js 15 + React 19 | App Router + Server Actions，全栈一把梭 |
+| 数据库 | SQLite + Prisma | 独立开发够用，零运维，数据就是一个文件 |
+| AI 接入 | Vercel AI SDK | 统一的 streaming 接口，provider 可插拔 |
+| 样式 | Tailwind v4 | 不解释 |
+| 部署 | Vercel | git push 就上线 |
+
+大语言模型（LLM）这块，我做了一个供应商注册表，支持 7 家模型供应商，按优先级自动选择当时可用的模型：
+
+```typescript
+// lib/ai/registry.ts — 按优先级自动选择可用模型
+const providerDefaults: [string, string][] = [
+  ["deepseek_api_key", "deepseek:deepseek-chat"],       // 便宜大碗
+  ["siliconflow_api_key", "siliconflow:Qwen/Qwen2.5-72B-Instruct"],
+  ["google_api_key", "google:gemini-2.5-flash"],
+  ["openai_api_key", "openai:gpt-4o-mini"],
+  ["anthropic_api_key", "anthropic:claude-sonnet-4-20250514"],
+  // ...
+];
+```
+
+为什么不锁死一个模型？因为成本和可用性。写大纲用 DeepSeek，便宜；润色用 Claude，质量高；用户也可以按阶段配置不同模型。Vercel AI SDK 的 `createProviderRegistry` 让这件事变得非常简单，所有模型共享同一个流式接口，切换模型只是改一个字符串。
+
+## 微信公众号接口里，有些坑文档里找不到
+
+如果这篇文章只能保留一节，我选这节。因为这些坑，你在官方文档里根本找不到。
+
+### 所有样式都必须写进标签里
+
+微信公众号的 HTML 渲染引擎堪比 IE6。它会完全忽略 `<style>` 标签，也完全忽略 `class` 属性，还不支持 `<pre>` 标签，代码块会直接渲染成一坨。
+
+所以你的每一个 HTML 元素都必须写内联样式：
+
+```html
+
+<p class="intro">你好</p>
+
+<p style="margin:0 0 1em 0;padding:0 0.5em;font-size:16px;line-height:1.8;color:#333;">你好</p>
+```
+
+我在服务端做了一个 `markdownToWechatHtml()` 转换器，把 Markdown 渲染成微信能正确显示的 HTML。每种元素都有对应的内联样式模板。
+
+### 标签之间的空白，会变成看不见的空项
+
+这个坑最隐蔽。如果你的 HTML 里 `<li>` 和 `<li>` 之间有换行：
+
+```html
+<ul>
+  <li>第一项</li>
+  <li>第二项</li>
+</ul>
+```
+
+微信会把那个换行解析成一个空的列表项，导致列表中间出现莫名其妙的空行。解决方案很暴力：
+
+```typescript
+html = html.replace(/>\s+</g, "><");  // 干掉所有标签间空白
+```
+
+### 中文被转义后，标题长度会对不上
+
+Python 的 `requests.post(json=...)` 会把中文自动转成 `\uXXXX` 编码。问题是，微信 API 按编码后的字符串长度来校验标题，一个中文字变成 6 个字符，标题很容易就超限了。
+
+```python
+# 错误：中文被转义，微信觉得标题太长
+requests.post(url, json=payload)
+
+# 正确：手动 dump，保留中文原文
+body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+requests.post(url, data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+```
+
+### 封面上传失败，不会报错，只会把稿子吞掉
+
+微信的 `add_material` 接口上传封面图，如果失败了不会抛异常，只是返回一个没有 `media_id` 字段的响应。如果你不显式检查，后面的 `create_draft` 调用也不会报错，它只是静默地什么都不做，你的草稿箱里永远不会出现那篇文章。
+
+```typescript
+// 必须显式校验
+const thumbMediaId = await uploadThumb(token, coverPath);
+if (!thumbMediaId) {
+  throw new Error("封面上传失败，终止发布");
+}
+```
+
+这个 bug 我排查了两个小时。教训是：微信 API 的错误处理永远不要信任，每一步都要显式校验返回值。
+
+### 发布接口还要绑死服务器地址
+
+公众号 API 需要在后台手动把服务器的网络地址（IP）加进白名单。如果你用 Vercel 部署，这个地址是动态的，每次部署都可能换。目前的解决方案，是在本地或固定 IP 的服务器上跑发布脚本。
+
+## 用 Claude Code 开发时，真正省下来的是时间
+
+整个项目的开发，我重度使用了 Claude Code，也就是 Anthropic 的命令行界面（CLI）编程工具。说几个真实感受。
+
+它的上下文理解能力很强。我跟它说“把流水线里一次生成多个大纲的那个阶段，改成同时生成 3 个大纲，用 `Promise.all` 并行调用 AI”，它能理解这条流水线的上下文，找到相关文件，改对地方，不需要一行行指挥。
+
+重构效率也极高。有一次我要把所有的 `Settings` 查询从 `findUnique` 改成批量的 `findMany`，涉及十几个文件。Claude Code 用了大概 30 秒就改完了，而且没有遗漏。
+
+微信 API 的坑，它也会踩。有趣的是，Claude Code 在帮我写微信发布逻辑时，也犯了“不校验返回值”的错误：它生成的第一版代码里，封面上传后没有检查 `media_id` 是否存在。AI 也会写出 AI 的坑。但好处是，你发现问题后告诉它一次，它后面就不会再犯。
+
+从零做到最小可行产品（MVP），大概用了两周。如果纯手写，这个体量的项目，包括 14 阶段流水线、多模型支持、微信、博客和 Twitter 三平台发布，以及完整的增删改查（CRUD）和编辑器，至少要一两个月。Claude Code 把大量的样板代码生成工作接管了，我可以把精力集中在架构设计和业务逻辑上。
+
+## 做完以后，我把它做成了产品
+
+做完之后我意识到，这不只是一个自用工具。很多公众号运营者都有同样的痛点：选题难、[写作慢](https://autocontent.net/features/ai-wechat-article)、[排版烦](https://autocontent.net/features/wechat-formatter)、多平台分发累。
+
+于是我决定把它产品化，做成了 [AutoContent](https://autocontent.net)。核心就是把上面说的这套 14 阶段流水线，包装成一个友好的网页界面：选题推荐、AI 辅助写作、自动配图、一键发布到公众号。
+
+产品化过程中，有几个决定现在回头看仍然成立。
+
+介绍页和应用程序分开部署。介绍页（autocontent.net）用 Next.js 静态导出，放在 Cloudflare Pages 上，速度快、成本为零。应用程序（app.autocontent.net）跑在 Vercel 上，因为需要服务端能力。
+
+先做等候名单，不急着开放。公众号发布涉及 API 密钥、地址白名单等配置，不是注册就能用的。先收集需求，验证产品市场契合（PMF），再决定怎么简化新用户上手的流程。
+
+搜索引擎优化（SEO）先行。我在 autocontent.net 的博客上写了几篇教程，比如“如何用 AI 自动化公众号内容创作”，目标是抢占“公众号自动化”、“AI 内容创作”这些长尾关键词。独立开发者没有营销预算，内容搜索优化是最实在的获客方式。
+
+## 做完这个项目，我记下了三点
+
+第一，先用脚本验证，再做产品。如果我一上来就搭 Next.js 项目，先写增删改查，很可能在微信 API 的坑里浪费大量时间。先用 Python 脚本跑通核心流程，确认可行性，再考虑产品化。这个顺序很重要。
+
+第二，AI 辅助开发改变了“值不值得做”的判断。以前一个人做这种体量的全栈项目，时间成本太高，投入产出（ROI）算不过来。但有了 Claude Code，两周就能出最小可行产品，试错成本大幅降低。很多以前“想法不错但没精力做”的项目，现在变得可行了。
+
+第三，自动化的价值不是替代人，是释放时间。这套系统不会帮我“想”出好文章。选题的判断力、个人经验的注入、写作风格的把控，这些仍然 100% 依赖人。它做的是接管那些重复性的工作：信息收集、初稿生成、排版适配、平台发布。省下来的 3 个小时，我可以用来做更有深度的思考和创作。
+
+如果按我后来写的分级来看，只用固定规则的流程自动化是一档，语言模型负责生成或理解、但流程仍然固定是另一档，也就是后来我称作 L0 和 L1 的那两档。这套流水线还停在固定流程自动化，并不是能自己规划下一步的 Agent。对这个场景，够用就好。更完整的分法，见[《28 个候选里，真该做成 Agent 的只有 4 个》](https://yaqinhei.com/blog/agentic-ai-methodology-1-l0-l3-grading)。
+
+如果你也在运营公众号，被选题和排版折磨得够呛，可以分别试试这些能力：[AI 写公众号文章](https://autocontent.net/features/ai-wechat-article)，选题、写稿、配图、发布只要 30 秒；[公众号 AI 排版](https://autocontent.net/features/wechat-formatter)，Markdown 贴进去，公众号 HTML 拷出来；[Markdown 转公众号](https://autocontent.net/features/markdown-to-wechat)，给程序员写公众号用；[爆款标题生成器](https://autocontent.net/features/wechat-title-generator)，7 种模板各出 1 到 2 个候选；以及[免费 AI 写作](https://autocontent.net/features/ai-writing-free)，支持 Claude、GPT、Gemini。也可以直接进 [AutoContent](https://app.autocontent.net)，把这些能力放在一处。
+
+如果你是独立开发者，对 AI 辅助全栈开发的实践感兴趣，欢迎在评论区交流。我会持续分享这个项目的迭代过程和踩坑记录。
+
+## 参考资料
+
+- [微信公众号开发文档 - 草稿箱接口](https://developers.weixin.qq.com/doc/offiaccount/Draft_Box/)
+- [Vercel AI SDK - Provider Registry](https://sdk.vercel.ai/docs/ai-sdk-core/settings)
+- [AutoContent - AI 内容自动化工具](https://autocontent.net)
+
+## 这篇之后可以读什么
+
+独立开发者怎么组织自己的工作法，见[《创始人手册：打造 AI 原生初创公司》](https://yaqinhei.com/blog/founder-playbook)。系统上线之后为什么常常死在运维而不是模型，见[《AI 智能体上线后 80% 死于运维不是技术——闭环监控、安全层与 30 天计划》](https://yaqinhei.com/blog/retail-agentic-ai-handbook-part3)。
