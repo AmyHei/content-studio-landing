@@ -78,11 +78,11 @@ function SeoVariant({ rows }: { rows: SeoRow[] }) {
                 className="border-b transition-colors hover:bg-[var(--paper-press)]"
                 style={{ borderColor: "var(--divider)" }}
               >
-                <Td mono>{r.keyword}</Td>
-                <Td>
+                <Td mono label="关键词">{r.keyword}</Td>
+                <Td label="意图">
                   <Pill bg={c.bg} fg={c.fg}>{r.intent}</Pill>
                 </Td>
-                <Td soft>{r.idea}</Td>
+                <Td soft label="适合做的内容">{r.idea}</Td>
               </tr>
             );
           })}
@@ -110,11 +110,11 @@ function TrendVariant({ rows }: { rows: TrendRow[] }) {
               className="border-b transition-colors hover:bg-[var(--paper-press)]"
               style={{ borderColor: "var(--divider)" }}
             >
-              <Td>{r.keyword}</Td>
-              <Td soft>
+              <Td label="信号">{r.keyword}</Td>
+              <Td soft label="本期依据">
                 {[r.growth, r.region].filter(Boolean).join(" · ")}
               </Td>
-              <Td soft>{r.note ?? "—"}</Td>
+              <Td soft label="对创作者的用处">{r.note ?? "—"}</Td>
             </tr>
           ))}
         </tbody>
@@ -170,10 +170,12 @@ function Td({
   children,
   mono,
   soft,
+  label,
 }: {
   children: React.ReactNode;
   mono?: boolean;
   soft?: boolean;
+  label?: string;
 }) {
   const cls = mono
     ? "py-3.5 px-3 font-mono text-[15px] font-medium align-top"
@@ -181,6 +183,7 @@ function Td({
   return (
     <td
       className={cls}
+      data-label={label}
       style={{ color: soft ? "var(--ink-soft)" : "var(--ink)" }}
     >
       {typeof children === "string" ? renderCell(children) : children}

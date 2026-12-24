@@ -119,6 +119,27 @@ function wrap(ctx, text, maxWidth) {
   return lines.filter((line) => line.trim());
 }
 
+function signalCount(raw) {
+  const trend = raw.match(/mode="trend"[\s\S]*?rows=\{\[([\s\S]*?)\]\}/);
+  if (trend) return (trend[1].match(/\{\s*keyword:/g) || []).length;
+  const heading = raw.search(/^## 本周 \d+ 个信号/m);
+  if (heading < 0) return 13;
+  const section = raw.slice(heading).split(/\n## /)[0];
+  const lines = section.split("\n");
+  let rows = 0;
+  let inTable = false;
+  for (const line of lines) {
+    if (line.startsWith("|")) {
+      inTable = true;
+      if (/^\|\s*-+/.test(line) || line.includes("本期依据")) continue;
+      rows += 1;
+      continue;
+    }
+    if (inTable) break;
+  }
+  return rows || 13;
+}
+
 const files = fs
   .readdirSync(postsDir)
   .filter((name) => name.startsWith("niche-radar-") && name.endsWith(".mdx"))
@@ -160,7 +181,7 @@ for (const file of files) {
 
   ctx.fillStyle = "#B1422D";
   ctx.font = "36px 'WenQuanYi Micro Hei', sans-serif";
-  ctx.fillText("本周 13 个跨领域信号", 64, 560);
+  ctx.fillText(`本周 ${signalCount(raw)} 个跨领域信号`, 64, 560);
 
   const output = path.join(outDir, `${slug}.png`);
   fs.writeFileSync(output, canvas.toBuffer("image/png"));

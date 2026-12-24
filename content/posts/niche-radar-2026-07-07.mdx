@@ -1,5 +1,5 @@
 ---
-title: "用 AI 一把梭做的小工具正在欠安全债｜本周 13 个跨领域信号"
+title: "用 AI 一把梭做的小工具正在欠安全债｜本周 12 个跨领域信号"
 date: "2026-07-07"
 excerpt: "本周最硬的两条都压在 AI 工具的『第二波』上。"
 tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
@@ -30,15 +30,21 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
   - **每周必读的隐藏陷阱**:本周百度前 50 大半是世界杯(西班牙补时绝杀葡萄牙、C罗告别)、湖北广西暴雨龙卷防汛、七七事变、中日/地缘——热度数字吓人但 24 小时到一周归零,**一个 SEO niche 都不是**;Google 每日热搜 RSS 与 X(trends24)本周双双 403,是本期盲区
 </TLDR>
 
-先看三个选题，再看判断和信号。
+先看三个判断，再看选题和信号。
 
 ## 三个判断
 
 **1、本周最强信号:vibe coding 的安全债集中引爆**
 
+Veracode 测 100+ 模型发现 45% AI 生成代码带 OWASP Top 10 漏洞;Georgia Tech 单月追踪 35 个归因 AI 编码工具的 CVE(真实数估 5-10 倍);「没写一行代码」的 AI 社交网 Moltbook 上线 3 天泄露整个生产库(150 万 API token/3.5 万邮箱);还有 slopsquatting(约 20% 生成代码引用不存在的包→攻击者抢注恶意包)、Anthropic 官方 MCP SDK 命令注入波及 20 万实例(Cursor/Windsurf/Claude Code/Copilot 全中)。「你一把梭做的东西安不安全/怎么自查」中英通吃、正戳独立开发者
+
 **2、国产开源逼宫第二季:GLM 5.2 把价格打到 1/6**
 
+智谱 Z.ai 的 GLM-5.2(2026-06-16 发布、开源 744B/40B active、1M 上下文、MIT)在多个 long-horizon coding 基准上超 GPT-5.5,API 只要 $1.4/$4.4(GPT-5.5 约 $5/$30、Opus 约 $5/$25);杀招是它给 OpenAI/Anthropic 兼容 endpoint——**改个 base URL 就能让 Claude Code / Codex 直接跑 GLM**,迁移成本几乎为零。「GLM 5.2 怎么本地部署/换后端/对比 Opus」工程师长尾稳,且是能穿透中英两圈的国产 AI 硬信号
+
 **3、AI 从云端往本地/边缘下沉**
+
+IEEE「小型 AI 模型在网络不稳的地方走红」、AMD Ryzen AI Halo $4k 本地 AI 开发套件(275 票)、Ternlight 7MB 浏览器里跑的 embedding 模型(WASM)、CoMaps 离线开源地图(312 票)——「笔记本能不能本地跑大模型/离线 AI 工具」是 GLM 本地化的配套长尾
 
 ## 本期最该动手的 3 个选题
 
@@ -52,13 +58,13 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
 
 ### ② 再做：AI 生成的代码，发布前按什么顺序自查
 
-搜索入口：**ai 生成代码 发布前 怎么自查**（本期 autocomplete 记录）。
+搜索入口：**ai 生成代码 发布前 怎么自查**（本期原文长尾词清单）。
 
 **怎么写才不一样**：独立开发者发布前自查清单，覆盖环境变量、硬编码密钥和 XSS。用一个自己的仓库走一遍。
 
 ### ③ 有条件再做：自己做的小工具，上线前怎么加固
 
-搜索入口：**how to secure a vibe coded app**（本期 autocomplete 记录）。
+搜索入口：**how to secure a vibe coded app**（本期原文记录的 autocomplete 问法）。
 
 **怎么写才不一样**：按发布前检查写加固步骤。厂商报告里的比例要标明口径，不写成自己测过的结果。
 
@@ -76,9 +82,9 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
 
 ## 上期后来怎样
 
-本期原文没有单独追踪上一期。窗口之后的变化，不写回本期当时的判断。
+原文结尾写了上一期 [W26 欧洲高温→中国便携空调卖爆专题](/blog/niche-radar-2026-06-29)，并写明上期的离线/隐私线，本周被 vibe coding 安全债和自托管工具接了下去。窗口之后的变化，不写回本期当时的判断。
 
-## 本周 13 个信号（跨领域）
+## 本周 12 个信号（跨领域）
 
 本期原文列出 12 个信号，下面全部保留。
 

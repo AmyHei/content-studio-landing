@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /** Copy each table header onto its cells so mobile cards keep the column name. */
 export function TableLabels() {
+  const pathname = usePathname();
   useEffect(() => {
     const tables = document.querySelectorAll(".article-body table, .keyword-table table");
     tables.forEach((table) => {
@@ -16,7 +18,7 @@ export function TableLabels() {
         });
       });
     });
-  }, []);
+  }, [pathname]);
 
   return null;
 }

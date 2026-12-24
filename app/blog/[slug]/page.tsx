@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import remarkGfm from "remark-gfm";
+import { rehypeTableLabels } from "@/lib/rehype-table-labels";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { ArticleHeader } from "../_components/article-header";
 import { ArticleFooter } from "../_components/article-footer";
@@ -79,6 +80,7 @@ export default async function BlogPostPage({
           options={{
             mdxOptions: {
               remarkPlugins: [remarkGfm],
+              rehypePlugins: [rehypeTableLabels],
             },
             blockJS: false,
           }}
