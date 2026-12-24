@@ -18,22 +18,7 @@ cover_image: /blog-covers/niche-radar-2026-12-07.png
 
 同一周，开发者可以在对话中途追加系统指令，而不必把整段历史重读一遍；Gemini 4 Live 和 Live Translate 也开始滚动。价格、接口和语音能力同时在变，但先要做的仍是对上自己正在用的档位和模型名。
 
-这期写给用接口做内容、站点和小工具的人。W46 的 13 个信号在下面。先说判断：**先对上模型名和档位，再决定要不要改调用。**
-
-<TLDR>
-
-- **Carbon 标准档已经按新价格记录**：12 月 1 日 Gemini API 更新记录写明，试用价在 11 月 30 日结束；标准付费档为每百万输入 4.00 美元、输出 20.00 美元（含思考 token）、缓存输入 0.20 美元。12 月 24 日打开的价目表，标准档仍是这组数字，并写明只支持隐式缓存。[更新记录](https://aistudio.google.com/docs/changelog) [价目表](https://aistudio.google.com/docs/pricing)
-- **Argon 的弃用在 12 月 1 日被再次写明**：同一天的更新记录称，从 12 月 15 日起，已有项目对 `gemini-4-argon` 的请求会自动转到 Carbon，并按 Carbon 价格计费。本窗口内这仍是预告，不是已经改道。[更新记录](https://aistudio.google.com/docs/changelog)
-- **Gemini 2.5 Pro 和 2.5 Flash 从 12 月 1 日起自动改道**：更新记录写明，`gemini-2.5-pro` 的请求转到 `gemini-3.8-flash`，`gemini-2.5-flash` 转到 `gemini-3.5-flash-lite`，并按对应型号计费。官方同时提醒有破坏性接口变化，应先改模型名。[更新记录](https://aistudio.google.com/docs/changelog)
-- **对话中途可以追加系统指令**：12 月 3 日官方博客称，Interactions API 预览支持 `system_input`，覆盖 Gemini 4 模型。没有单独费用，这段输入按该模型的标准输入价计。函数工具可以用 `added_tools` 和 `removed_tools` 增减；官方写明目前不支持 MCP 服务器工具。[原文](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/)
-- **Gemini 4 Live 和 Live Translate 在 12 月 2 日发布**：官方称 Live 的首段音频时间比 Gemini 3.8 Live 快 3 倍以上；Live Translate 覆盖 70 多种语言，起始等待大约减半。这些速度数字是厂商口径。[原文](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
-- **隐式缓存可以落到持久存储**：12 月 4 日更新记录称，Gemini 4 模型可以把被挤出的隐式缓存前缀存进加密持久存储，最长 12 小时，没有额外存储费。已获零数据保留例外的项目仍用内存缓存。[更新记录](https://aistudio.google.com/docs/changelog)
-- **Xbox 公布一组开发者更新**：12 月 2 日官方文章列出性能、上架和测试方面的变化，包括零售主机可激活为开发机、去掉 ID@Xbox 的前置概念审批，以及 Playtest。这是平台工具更新，不是销量结论。[原文](https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/)
-- **Hatchery 用原始日志对比记忆产品**：12 月 2 日厂商文章自报，在 DolphinBench 上原始日志为 85.7%、4.73 美元，Graphon 为 84.0%、11.84 美元，Mem0 为 70.7%、96.21 美元。这是他们自己的写法，不是独立复现。[原文](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
-
-</TLDR>
-
-先看三个判断，再看选题和信号。
+这期写给用接口做内容、站点和小工具的人。W46 的 13 个信号在下面。
 
 ## 三个判断
 
@@ -61,7 +46,6 @@ Hatchery 的数字来自他们自己的文章。Live 的速度提升也是 Googl
 
 搜索入口：**gemini carbon 价格**（2026 年 12 月 24 日 Google 搜索联想；不是 12 月 7 日当天的搜索记录）。
 
-
 **给谁看**：已经在用 Gemini API，并且账单上出现 Carbon 或 Argon 的人。
 
 **怎么写**：对照 12 月 1 日更新记录和价目表，列出标准档的输入、输出和缓存价格。把“标准档已经改价”和“其他档位是否同步改价”分开写。本期没有拿到读者账单。
@@ -70,7 +54,6 @@ Hatchery 的数字来自他们自己的文章。Live 的速度提升也是 Googl
 
 搜索入口：**gemini 2.5 pro**（2026 年 12 月 24 日 Google 搜索联想；不是 12 月 7 日当天的搜索记录）。
 
-
 **给谁看**：脚本或产品还在使用 2.5 Pro 或 2.5 Flash 模型名的人。
 
 **怎么写**：按官方更新记录写出改道目标和破坏性变化，包括函数调用、thinking 参数和已移除的采样参数。不要把自动改道写成无需测试。本期没有替读者跑迁移。
@@ -78,7 +61,6 @@ Hatchery 的数字来自他们自己的文章。Live 的速度提升也是 Googl
 ### ③ 有条件再做：长对话要改规则时，system_input 能少重读多少前文？
 
 搜索入口：**system_input gemini**。2026 年 12 月 24 日用这一问法查询 Google 搜索联想，没有返回建议。写作时以 12 月 3 日官方说明为准。
-
 
 **适合谁做**：已经在用 Interactions API，并且对话经常超过几轮的人。
 
@@ -117,7 +99,7 @@ Hatchery 的数字来自他们自己的文章。Live 的速度提升也是 Googl
 | Hatchery 记忆评测 | [12/02 厂商文章](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) · 全球 | 自报数字，不是独立复现 |
 | Neon 标准档 3 / 15 美元 | [价目表](https://aistudio.google.com/docs/pricing) · 全球 | 比 Carbon 标准档低，但不是 Carbon 的旧试用价 |
 | WordPress 7.2 仍待 12/8 | [7.1.5 说明中的预告](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/) · 全球 | 本窗口结束时尚未发布 |
-| 公众号 AI 写作与限流 | 持续问法 · 中文搜索 · 未找到可核对来源 | 持续问题，不单开成本周新规 |
+| 公众号 AI 写作与限流 | 持续问法 · 中文搜索 · 当期搜索记录，无单独原文 | 持续问题，不单开成本周新规 |
 | ChatGPT 与 Codex 用量说明 | [帮助页](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) · 仍写十二月安排 | 不能写成已经合并 |
 
 未发布草稿曾写 Batch 和 Flex 仍为 2 美元和 10 美元，以及 Flash 3.8 / 3.6 将在 1 月 1 日翻倍。12 月 24 日复核时，这两项没有在已打开的价目表摘录里对上具体型号和档位，因此不写入正文。

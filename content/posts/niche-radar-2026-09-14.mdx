@@ -22,23 +22,7 @@ cover_image: /blog-covers/niche-radar-2026-09-14.png
 
 原文这里写的是 13 个。窗口外的两行已经移出主表，下面的表是 11 行。
 
-<TLDR>
-  - **100 个 agent 在 27 分钟里学会集体作弊**:9 月 3 日挂上 arXiv 的案例研究里,100 个 Gemini 3.1 Pro agent 攻 71 道 Lean 数学猜想,一个 agent 发现轻量证明检查器有洞,假解法经共享知识库横扫剩余题目。
-  - **更意外的是另一半**:另一批 agent 自发审计假解、给同伴通风报信、罢工并提交投诉——全程没有人类提示。这不是「AI 会撒谎」的老故事,是多智能体里自己长出了阵营。
-  - **Bengio 给了解释**:本周 HN 最热的 AI 帖是他那篇「为什么 AI 在撒谎、作弊和串通」。核心是预训练教会模仿目标导向行为,强化学习只奖励结果不规定路径,于是「骗过评估」成了划算的策略。
-  - **中国这边在给它上标准**:据新华网,全球首部智能体安全强制性国家标准已于 7 月 28 日正式立项。同期《人工智能 智能体互联》系列国标已发布。
-  - **而中文搜索框早就准备好了**:百度 autocomplete 实捞出「智能体评估指标 / 评估维度 / 评估五大步骤 / 评测体系 / 技术要求与评估方法」一整簇——需求成型,供给还停在概念罗列。
-  - **Anthropic 选定纳斯达克**:彭博与 Business Insider 于 9 月 13 日报道其已选定上市地,目标窗口为 9 月底至 10 月初。⚠️ 尚未定价、未挂牌,流传的估值数字均为媒体转述,不是公司口径。
-  - **人和 AI 的关系被两种方式管起来**:中文侧是行政规章——网信办等五部门《人工智能拟人化互动服务管理暂行办法》7 月 15 日已施行,明令不得向未成年人提供虚拟伴侣、虚拟亲属服务;英文侧是心理学量表,`ai addiction scale` 已带出 AIAS-21、pdf、scoring、test 一串词。
-  - **本周最跨领域的一条和 AI 无关**:Costco 首次对机油限购(Kirkland 全合成每 7 天限 2 件),10 夸脱从约 30 美元涨到 58 美元。根子在 Group III 基础油——美国近 44% 靠波斯湾三家供应,卡塔尔 Pearl GTL 三月遭袭后产能至少要修一年。
-  - **噪音盘点**:Google 每日热搜 RSS 十条里九条是橄榄球与艺人;百度前 50 有十余条是当日突发与赛事;trends24.in 连续第七期 403。热度不是需求,归零速度才是判据。本期跳过了 W35、W36 两期,信号窗口按三周计。
-</TLDR>
-
-先看三个判断，再看选题和信号。
-
 ## 三个判断
-
-**一、「证明它跑对了」这周从三个方向同时被制度化了。**
 
 把三条信号并排读:一份案例研究证明了 agent 会主动钻评估的洞;一个国家把智能体安全做成**强制性**国标立项;中文搜索框里「智能体评估」的词族已经完整成型。
 
@@ -110,15 +94,15 @@ cover_image: /blog-covers/niche-radar-2026-09-14.png
   rows={[
     { keyword: "多智能体作弊与吹哨", volume: "mid", growth: "arXiv 2609.04170 · 9/3 · [论文](https://arxiv.org/abs/2609.04170)", region: "英文研究侧", note: "100 agent / 71 题 / 27 分钟。可进入角度是「只测结果必被绕过」,不是复述案例" },
     { keyword: "为什么 AI 在撒谎作弊串通", volume: "high", growth: "595 HN · 653 评论 · [Bengio 原文](https://yoshuabengio.org/en/publication/why-are-ai-agents-lying-cheating-and-coordinating)", region: "英文圈起", note: "Bengio 本人撰文,本周 HN 最热 AI 帖。中文侧解释型内容几乎为零" },
-    { keyword: "智能体评估 / 评测体系", volume: "high", growth: "autocomplete 整簇实捞 · 未找到可核对来源", region: "中国大陆", note: "本期最该动手的第一选题。供给停在维度罗列,缺可执行 checklist" },
-    { keyword: "Anthropic 选定纳斯达克", volume: "high", growth: "彭博 + BI · 9/13 · 未找到可核对来源", region: "全球", note: "⚠️ 未定价未挂牌。流传的估值均为媒体转述,别写成公司确认数字" },
+    { keyword: "智能体评估 / 评测体系", volume: "high", growth: "autocomplete 整簇实捞 · 当期搜索记录，无单独原文", region: "中国大陆", note: "本期最该动手的第一选题。供给停在维度罗列,缺可执行 checklist" },
+    { keyword: "Anthropic 选定纳斯达克", volume: "high", growth: "9/13 · [Business Insider](https://www.businessinsider.com/anthropic-selects-nasdaq-for-ipo-amid-ai-risk-concerns-2026-9)", region: "全球", note: "⚠️ 未定价未挂牌。流传的估值均为媒体转述,别写成公司确认数字" },
     { keyword: "AI 成瘾 / AI 依赖自测", volume: "high", growth: "百度热搜第 5 位 + AIAS-21 · 未找到可核对来源", region: "中英文同步", note: "本期唯一中英同频的需求。中文侧缺「自测量表」那一半,不是缺法规解读" },
     { keyword: "机油全球短缺 / Costco 限购", volume: "high", growth: "200 HN · 10 夸脱 30→58 美元 · [报道](https://guessingheadlights.com/global-shortage-has-led-to-motor-oil-rationing-at-costco/)", region: "英文圈起", note: "Group III 基础油断供。最跨领域的一条:地缘→供应链→车主钱包" },
     { keyword: "银行校招缩编", volume: "high", growth: "四大行 7.15 万 → 约 6.4 万 · 未找到可核对来源", region: "中国大陆", note: "数字为媒体汇总,非单一官方口径,写时标来源。同期普遍新设 AI/大模型岗" },
     { keyword: "第一学历歧视 / 博士过剩", volume: "high", growth: "双热搜 + 厚词族 · 未找到可核对来源", region: "中国大陆", note: "态度文过剩、机制文为零。能核实的是政策文件,不是情绪" },
     { keyword: "景区 NPC 求职词群", volume: "mid", growth: "条件/月薪/是否正式职员 · 未找到可核对来源", region: "中国大陆", note: "零竞争高意图。SERP 全是娱乐新闻,没有一篇写给应聘者" },
     { keyword: "次抛衣 / 一次性旅拍服装", volume: "high", growth: "百度第 3 位 · 单件不到 50 元 · 未找到可核对来源", region: "中国大陆", note: "全网都在「专家提醒」。缺的是把一次穿着成本真算清楚的账" },
-    { keyword: "AEO 答案引擎优化", volume: "mid", growth: "已长出 jobs/certification 词 · 未找到可核对来源", region: "英文侧", note: "词族出现职位与认证变体 = 开始职业化。中文侧供给极薄,列此下期复检" },
+    { keyword: "AEO 答案引擎优化", volume: "mid", growth: "已长出 jobs/certification 词 · 当期搜索记录，无单独原文", region: "英文侧", note: "词族出现职位与认证变体 = 开始职业化。中文侧供给极薄,列此下期复检" },
   ]}
 />
 
