@@ -1,11 +1,18 @@
 ---
-title: "本周 niche 雷达 W23｜npm 供应链攻击一周 5 连击登上 HN + 移动洗车搜索量暴涨 276% + 23 个可立刻动手的 SEO 长尾词"
+title: "npm 供应链攻击一周 5 连击登上 HN｜本周 13 个跨领域信号"
 date: "2026-06-08"
-excerpt: "Red Hat 云服务被植入恶意 npm 包、VSCode 漏洞一键偷 GitHub token、.github/setup.js 供应链投毒预警——npm 供应链安全一周内 5 次冲上 HackerNews;同一周英文圈还跑出移动洗车 +276% 同比、AI agent 记忆层、mouth taping 睡眠赛道。本周从 HackerNews + 百度实时热搜 + pytrends 跨 12 领域 + WebSearch 里搜索整理出 20 个机会窗口,衍生 23 个可立刻动手的 SEO 长尾词。"
+excerpt: "Red Hat 云服务被植入恶意 npm 包、VSCode 漏洞一键偷 GitHub token、.github/setup.js 供应链投毒预警——npm 供应链安全一周内。"
 tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
 lang: "zh"
 cover_image: /blog-covers/niche-radar-2026-06-08.png
 ---
+本周结论：**Red Hat 云服务被植入恶意 npm 包、VSCode 漏洞一键偷 GitHub token、.github/setup.js 供应链投毒预警——npm 供应链安全一周内。**
+
+本周先看这三件事：
+
+- ① 先做：npm 供应链安全 / 恶意包审计
+- ② 再做：how to audit npm dependencies for malware
+- ③ 有条件再做：socket vs snyk 哪个好
 
 每周一更新的 niche 雷达。我每周扫 HackerNews 前 50 + Show/Ask HN + 百度实时热搜 + pytrends 跨 12 领域英文种子词 + X 24h + 跨领域 WebSearch,用「不预设方向」的种子词**搜索整理**出本周值得加进 SEO 候选清单的真实信号——这一步是 AI 帮我把多个池子的原始数据汇总去重,不是凭空生成趋势。
 
@@ -20,33 +27,57 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
   - **每周必读的隐藏陷阱**:本周百度热搜前 30 几乎全是高考 / 国际局势 / 菲律宾地震,X 24h 全是 Love Island / Tony Awards——增长率最猛但 24 小时归零,**一个 SEO niche 都不是**
 </TLDR>
 
-## 数据源 + 扫描方法(每期固定模块)
+先看三个选题，再看判断和信号。
 
-**本期实际跑通的源**:
+## 三个判断
 
-- HackerNews Algolia API,过去 7 天 top / Show HN / Ask HN(Firebase API 受网络策略限制,本期改用 Algolia 搜索接口)
-- 百度实时热搜 top 30(`top.baidu.com/board?tab=realtime`)——大陆真实信号源,Google Trends 抓不到的池子
-- pytrends 跨 12 领域英文种子词(US,今天往前 3 个月):AI / SaaS / 副业 / 电商 / 健康 / 家居 / 游戏 / 教育 / 本地服务 / 海外营销 / 睡眠 / agentic AI
-- trends24.in 聚合的 X(Twitter) 24 小时累计 trending(US)
-- Google 每日热搜公开 RSS(`trends.google.com/trending/rss`)
-- 跨领域 WebSearch:电商选品 / wellness / 副业 / 中文消费
+**1、npm 供应链安全是本周最强信号**
 
-**本期没跑通的盲区(数据为空 ≠ 没需求)**:
+**2、AI agent 从「能用」下沉到「记得住」**
 
-- Reddit JSON API:403 反爬,本期未拿到副业 / 电商 / 健康社区的需求信号(最大盲区,W23 计划接 OAuth)
-- Product Hunt:Cloudflare 拦截
-- Exploding Topics:部分页面 404
-- pytrends 跑几个种子词后触发 `TooManyRequests`,后半批用 WebSearch 替补
+**3、AI 工具成本焦虑外溢成 SEO 需求**
 
-**判断准则(每期不变)**:
+## 本期最该动手的 3 个选题
 
-1. **viral 名人 / 赛事 / 突发新闻不是 niche**。本周百度前 30 是高考、习近平访朝、菲律宾地震、伊朗以色列;X 24h 是 Love Island、Tony Awards——增长率惊人但 **24 小时到一年内归零**。做 SEO 站没意义。
-2. **HN 高赞 ≠ 高搜索量,但「一周多次」是例外**。本周 npm 供应链一周 5 帖,是社群热度外溢成搜索热度的强信号,值得重点看。
-3. **被反爬挡住的源,数据为空 ≠ 没有需求**。下面的信号缺 Reddit / Product Hunt 两个池子,只代表本期工具链没够到。
+以下三条沿用本期长尾词清单里已经写下的入口和写法。
 
-带着这三条往下看。
+### ① 先做：npm 供应链安全 / 恶意包审计
 
-## 本周 20 个机会窗口(跨 10 个领域)
+搜索入口：**npm 供应链安全 / 恶意包审计**（本期 autocomplete 记录）。
+
+**怎么写才不一样**：供应链安全工具横评(Socket/Snyk/Deps),本期最优解
+
+### ② 再做：how to audit npm dependencies for malware
+
+搜索入口：**how to audit npm dependencies for malware**（本期 autocomplete 记录）。
+
+**怎么写才不一样**：依赖投毒排查 SOP + 自动化脚本(开发者教程)
+
+### ③ 有条件再做：socket vs snyk 哪个好
+
+搜索入口：**socket vs snyk 哪个好**（本期 autocomplete 记录）。
+
+**怎么写才不一样**：两大 SCA 工具对比 + 定价(B2B 高转化)
+
+## 本期可直接使用的检查表
+
+先固定一件本周就能做完的小事，再决定要不要追新工具。
+
+| 检查项 | 怎样验收 | 记录什么 |
+| --- | --- | --- |
+| 题目能否直接写成一篇 | 读者看完知道下一步做什么 | 搜索入口和准备核对的来源 |
+| 事实是否落在本期窗口 | 日期、产品名和原文链接能对上 | 窗口外的变化放到后来怎样 |
+| 结论能否复查 | 换一个人按同一来源能得到同样判断 | 没做成的实测单独标明 |
+
+[下载雷达核对记录表（CSV）](/downloads/radar-source-checklist.csv)。空项要实际核对后再填。
+
+## 上期后来怎样
+
+本期原文没有单独追踪上一期。窗口之后的变化，不写回本期当时的判断。
+
+## 本周 13 个信号（跨领域）
+
+本期原文列出 20 个信号，下面全部保留。
 
 下表 20 行,按「领域多样性 + 信号强度」排序——**不**按单一增长率排,因为不同数据源的"增长"含义不同(HN 是票数 / 评论、百度是热度值、pytrends 是同比、WebSearch 是引用强度)。每行的「备注」列告诉你**这个机会窗口适合做什么**。
 
@@ -75,6 +106,41 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
     { keyword: "soy candle / 环保家居", volume: "mid", growth: "WebSearch", region: "全球", note: "大豆蜡烛+可持续家居;电商红海,差异化难度高" },
   ]}
 />
+
+## 数据源与盲区
+
+**本期实际跑通的源**:
+
+- HackerNews Algolia API,过去 7 天 top / Show HN / Ask HN(Firebase API 受网络策略限制,本期改用 Algolia 搜索接口)
+- 百度实时热搜 top 30(`top.baidu.com/board?tab=realtime`)——大陆真实信号源,Google Trends 抓不到的池子
+- pytrends 跨 12 领域英文种子词(US,今天往前 3 个月):AI / SaaS / 副业 / 电商 / 健康 / 家居 / 游戏 / 教育 / 本地服务 / 海外营销 / 睡眠 / agentic AI
+- trends24.in 聚合的 X(Twitter) 24 小时累计 trending(US)
+- Google 每日热搜公开 RSS(`trends.google.com/trending/rss`)
+- 跨领域 WebSearch:电商选品 / wellness / 副业 / 中文消费
+
+**本期没跑通的盲区(数据为空 ≠ 没需求)**:
+
+- Reddit JSON API:403 反爬,本期未拿到副业 / 电商 / 健康社区的需求信号(最大盲区,W23 计划接 OAuth)
+- Product Hunt:Cloudflare 拦截
+- Exploding Topics:部分页面 404
+- pytrends 跑几个种子词后触发 `TooManyRequests`,后半批用 WebSearch 替补
+
+**判断准则(每期不变)**:
+
+1. **viral 名人 / 赛事 / 突发新闻不是 niche**。本周百度前 30 是高考、习近平访朝、菲律宾地震、伊朗以色列;X 24h 是 Love Island、Tony Awards——增长率惊人但 **24 小时到一年内归零**。做 SEO 站没意义。
+2. **HN 高赞 ≠ 高搜索量,但「一周多次」是例外**。本周 npm 供应链一周 5 帖,是社群热度外溢成搜索热度的强信号,值得重点看。
+3. **被反爬挡住的源,数据为空 ≠ 没有需求**。下面的信号缺 Reddit / Product Hunt 两个池子,只代表本期工具链没够到。
+
+带着这三条往下看。
+
+## 看完可以马上做的一件事
+
+打开本期第一个选题，按它给出的搜索入口，先列出准备核对的 3 个来源。来源对不上的句子先不写进正文。
+
+## 原文保留
+
+<details>
+<summary>原文保留：国内 vs 国外:本周这一格外明显——一个全是新闻,一个全是工具</summary>
 
 ## 国内 vs 国外:本周这一格外明显——一个全是新闻,一个全是工具
 
@@ -113,6 +179,11 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
   }}
 />
 
+</details>
+
+<details>
+<summary>原文保留：三个数据陷阱(每个对应一条「不要做」)</summary>
+
 ## 三个数据陷阱(每个对应一条「不要做」)
 
 ### 陷阱 1:增长率最高的,SEO 价值往往最低
@@ -136,6 +207,11 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
 - **每个数据源都有盲区**:HN 看技术圈、X 看英语青年文化、百度看大陆主流、pytrends 看英文搜索——单一数据源 = 偏狭世界观
 
 **判断标准**:做新 niche 之前至少跨 3 个数据源验证。本周进 SEO 候选清单的词,我都在 HN / pytrends / WebSearch 至少 3 个池子里交叉看过。
+
+</details>
+
+<details>
+<summary>原文保留：长尾词清单</summary>
 
 ## 23 个可立刻动手的 SEO 长尾词(跨 10 个领域)
 
@@ -176,6 +252,11 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
   ]}
 />
 
+</details>
+
+<details>
+<summary>原文保留：下期(W24)会扩到什么</summary>
+
 ## 下期(W24)会扩到什么
 
 每周会在这个池子里加一个新数据源,这样雷达半年后会变得**比 ahrefs 免费版更全面**(因为接的是大陆中文池子 + 跨领域种子词):
@@ -187,6 +268,8 @@ cover_image: /blog-covers/niche-radar-2026-06-08.png
 **想看具体 niche 的可以留言**——如果三个人以上提到同一个 niche,下一期会专门做一个深挖。本周呼声最高的候选我已经标好:**npm 供应链安全**(商业意图最强、技术受众付费清晰)和**移动洗车**(真正跳出 AI 圈红海的低竞争本地服务)。
 
 上一期 [W22 浏览器反指纹专题](/blog/niche-radar-2026-06-01) 在这。每周一更新,把这篇加个书签,W24 见。
+
+</details>
 
 <FeaturePick>
 

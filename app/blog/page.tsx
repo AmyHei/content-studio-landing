@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
+import { isNicheRadar, isWeeklyRadar } from "@/lib/radar";
 
 export const metadata: Metadata = {
   title: "博客 - AutoContent",
@@ -9,16 +10,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-const CATEGORY_MAP: Record<string, { label: string; tone: "accent" | "muted" }> =
-  {
-    "趋势雷达": { label: "RADAR · 周报", tone: "accent" },
-  };
-
-function detectCategory(tags: string[]): { label: string; tone: "accent" | "muted" } {
-  for (const t of tags) {
-    if (CATEGORY_MAP[t]) return CATEGORY_MAP[t];
+function detectCategory(
+  slug: string,
+  tags: string[],
+): { label: string; tone: "accent" | "muted" } {
+  if (isNicheRadar(slug)) {
+    return { label: "趋势雷达 · 周报", tone: "accent" };
   }
-  return { label: "ARTICLE · 文章", tone: "muted" };
+  if (isWeeklyRadar(slug)) {
+    return { label: "关键词周报", tone: "accent" };
+  }
+  if (tags.includes("趋势雷达")) {
+    return { label: "趋势雷达 · 周报", tone: "accent" };
+  }
+  return { label: "文章", tone: "muted" };
 }
 
 function formatDate(date: string) {
@@ -41,8 +46,8 @@ export default function BlogPage() {
       {/* Header */}
       <section className="pt-16 md:pt-24 pb-12 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="text-[11px] font-mono tracking-[0.22em] uppercase mb-6 text-[var(--ink-muted)]">
-            AutoContent · Journal
+          <div className="text-[12px] font-mono tracking-[0.16em] mb-6 text-[var(--ink-muted)]">
+            AutoContent · 博客
           </div>
           <h1
             className="text-[28px] md:text-[34px] font-bold tracking-tight mb-3 text-[var(--ink)]"
@@ -52,6 +57,11 @@ export default function BlogPage() {
           </h1>
           <p className="text-[14px] md:text-[15px] leading-[1.6] text-[var(--ink-soft)]">
             趋势雷达周报 · AI 内容创作实战 · 公众号自动化方法论
+          </p>
+          <p className="mt-4 text-[14px]">
+            <Link href="/blog/radar" className="text-[var(--accent)] hover:underline">
+              查看趋势雷达全部期数 →
+            </Link>
           </p>
           <div
             className="h-[2px] mt-10"
@@ -79,7 +89,7 @@ export default function BlogPage() {
                     style={{ background: "var(--divider)" }}
                   />
                   <span
-                    className="text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]"
+                    className="text-[12px] font-bold tracking-[0.12em] text-[var(--ink-muted)]"
                   >
                     更多文章
                   </span>
@@ -108,7 +118,7 @@ function FeaturedPostCard({
 }: {
   post: ReturnType<typeof getAllPosts>[number];
 }) {
-  const cat = detectCategory(post.tags);
+  const cat = detectCategory(post.slug, post.tags);
 
   return (
     <section className="px-6 mb-4">
@@ -119,7 +129,7 @@ function FeaturedPostCard({
         >
           <div className="flex items-baseline gap-3 mb-4">
             <span
-              className="text-[10px] font-bold tracking-[0.22em] uppercase"
+              className="text-[12px] font-bold tracking-[0.12em]"
               style={{
                 color: cat.tone === "accent" ? "var(--accent)" : "var(--ink-muted)",
               }}
@@ -128,13 +138,13 @@ function FeaturedPostCard({
             </span>
             <span className="text-[var(--divider)]">·</span>
             <span
-              className="text-[11px] font-mono tracking-[0.16em] text-[var(--ink-muted)]"
+              className="text-[12px] font-mono tracking-[0.12em] text-[var(--ink-muted)]"
             >
               {formatDate(post.date)}
             </span>
             <span className="text-[var(--divider)]">·</span>
             <span
-              className="text-[11px] font-mono tracking-[0.16em] text-[var(--accent)]"
+              className="text-[12px] font-mono tracking-[0.12em] text-[var(--accent)]"
             >
               FEATURED
             </span>
@@ -158,7 +168,7 @@ function FeaturedPostCard({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] tracking-wider px-2.5 py-1 border rounded-sm text-[var(--ink-muted)]"
+                  className="text-[12px] tracking-wider px-2.5 py-1 border rounded-sm text-[var(--ink-muted)]"
                   style={{ borderColor: "var(--divider)" }}
                 >
                   {tag}
@@ -168,7 +178,7 @@ function FeaturedPostCard({
           )}
 
           <div
-            className="mt-5 text-[11px] font-bold tracking-[0.22em] uppercase text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity"
+            className="mt-5 text-[12px] font-bold tracking-[0.12em] text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity"
           >
             继续阅读 →
           </div>
@@ -183,14 +193,14 @@ function ListPostItem({
 }: {
   post: ReturnType<typeof getAllPosts>[number];
 }) {
-  const cat = detectCategory(post.tags);
+  const cat = detectCategory(post.slug, post.tags);
 
   return (
     <article className="group">
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="flex items-baseline gap-3 mb-2">
           <span
-            className="text-[10px] font-bold tracking-[0.22em] uppercase"
+            className="text-[12px] font-bold tracking-[0.12em]"
             style={{
               color: cat.tone === "accent" ? "var(--accent)" : "var(--ink-muted)",
             }}
@@ -198,7 +208,7 @@ function ListPostItem({
             {cat.label}
           </span>
           <span className="text-[var(--divider)]">·</span>
-          <span className="text-[11px] font-mono tracking-[0.16em] text-[var(--ink-muted)]">
+          <span className="text-[12px] font-mono tracking-[0.12em] text-[var(--ink-muted)]">
             {formatDate(post.date)}
           </span>
         </div>
@@ -221,7 +231,7 @@ function ListPostItem({
             {post.tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
-                className="text-[11px] tracking-wider text-[var(--ink-muted)]"
+                className="text-[12px] tracking-wider text-[var(--ink-muted)]"
               >
                 #{tag}
               </span>
