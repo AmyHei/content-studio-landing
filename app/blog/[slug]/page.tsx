@@ -65,7 +65,11 @@ export default async function BlogPostPage({
       />
 
       <article
-        className="article-body max-w-[688px] mx-auto px-6"
+        className={
+          isNicheRadar(post.slug)
+            ? "article-body article-body-radar max-w-[688px] mx-auto px-6"
+            : "article-body max-w-[688px] mx-auto px-6"
+        }
         style={{ color: "var(--ink)" }}
       >
         <TableLabels />

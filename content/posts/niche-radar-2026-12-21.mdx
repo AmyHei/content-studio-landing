@@ -22,7 +22,7 @@ cover_image: /blog-covers/niche-radar-2026-12-21.png
 
 <TLDR>
 
-- **Argon 从 12 月 15 日起改走 Carbon**：官方弃用页写明，已有项目的请求自动转到 `gemini-4-carbon`，按 Carbon 价格计费；AI Studio 里不能再选 Argon，新项目不能调用。官方迁移说明提醒，Carbon 在复杂任务上可能消耗更多思考 token。[弃用页](https://aistudio.google.com/docs/deprecations)
+- **Argon 从 12 月 15 日起改走 Carbon**：官方弃用页写明，已有项目的请求自动转到 `gemini-4-carbon`，按 Carbon 价格计费；AI Studio 里不再提供 Argon。官方迁移说明提醒，Carbon 在复杂任务上可能消耗更多思考 token。[弃用页](https://aistudio.google.com/docs/deprecations)
 - **OpenAI 自助微调在 12 月 15 日关闭**：官方弃用说明写明，自助微调 API 和后台微调页在这一天关闭，早于原先的 2027 年 1 月 6 日。已有微调模型仍可用于推理，直到其基础模型关闭。作业历史不再提供。[说明](https://developers.openai.com/api/docs/deprecations)
 - **Lyria RealTime 在 12 月 15 日关闭**：更新记录写明，请求不会自动改道。需要实时流式音乐的集成会直接失败。[更新记录](https://aistudio.google.com/docs/changelog)
 - **Lyria 4 在 12 月 15 日正式可用**：更新记录写明，仅付费档，每次请求 0.10 美元，可生成大约 45 秒到 5 分钟的歌曲，并支持后续编辑。输出带 SynthID 和 C2PA 信息。[更新记录](https://aistudio.google.com/docs/changelog)
@@ -45,11 +45,11 @@ Lyria RealTime 则相反：关闭后不会自动改道。还在调用实时音�
 
 **二、关掉的是新建入口，不是所有旧结果立刻失效。**
 
-OpenAI 自助微调关闭后，不能再创建新作业，也不能再按作业编号查看历史。已经训好的模型仍可推理，直到对应基础模型关闭。官方举例：基于 `gpt-4.1-2025-04-14` 的微调模型，关闭日是 2027 年 1 月 14 日。
+OpenAI 自助微调关闭后，新作业不能再创建，历史作业也不能再按编号查看。已经训好的模型仍可推理，直到对应基础模型关闭。官方举例：基于 `gpt-4.1-2025-04-14` 的微调模型，关闭日是 2027 年 1 月 14 日。
 
 **三、新模型可以试，但先看默认模型和套餐。**
 
-Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天已经打开。官方 changelog 写明：发布当天 Enterprise 默认关闭，所有者可以打开；到 1 月 5 日，Enterprise 的访问和默认设置会按当时设置更新，除非所有者事先选择退出。不能把“当天默认关闭”写成之后一直保持关闭。Helium 的价格与此前 Hydrogen 的公开价格相同，但这是价目表上的数字，不是每位用户的实际账单。
+Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天已经打开。官方 changelog 写明：发布当天 Enterprise 默认关闭，所有者可以打开；到 1 月 5 日，Enterprise 的访问和默认设置会按当时设置更新，除非所有者事先选择退出。“当天默认关闭”只描述发布当天。Helium 的价格与此前 Hydrogen 的公开价格相同，但这是价目表上的数字，不是每位用户的实际账单。
 
 ## 本期最该动手的 3 个选题
 
@@ -57,7 +57,7 @@ Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天
 
 ### ① 先做：还在调用 gemini-4-argon 的项目，改道之后要检查什么？
 
-搜索入口：**还在调用 gemini-4-argon 的项目，改道之后要检查什么？**。写法上先核对官方来源和日期，再写和转述不一样的步骤。
+搜索入口：**gemini-4-argon**（2026 年 12 月 24 日 Google 搜索联想；不是 12 月 21 日当天的搜索记录）。
 
 
 **给谁看**：产品或脚本里仍写着 Argon 的人。
@@ -66,16 +66,16 @@ Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天
 
 ### ② 再做：还依赖 OpenAI 自助微调的流程，关闭后还能做什么？
 
-搜索入口：**还依赖 OpenAI 自助微调的流程，关闭后还能做什么？**。写法上先核对官方来源和日期，再写和转述不一样的步骤。
+搜索入口：**openai 微调**（2026 年 12 月 24 日 Google 搜索联想；不是 12 月 21 日当天的搜索记录）。
 
 
 **给谁看**：曾经用后台或 API 创建过微调作业的人。
 
-**怎么写**：分开写三件事：不能再新建、已有模型仍可推理、基础模型另有关闭日。不要写成所有微调模型已经停用。本期没有检查任何组织的模型列表。
+**怎么写才不一样**：分开写三件事：新作业已经停、已有模型仍可推理、基础模型另有关闭日。不要写成所有微调模型已经停用。本期没有检查任何组织的模型列表。
 
 ### ③ 有条件再做：Claude 的语音输入，能不能直接写成一篇口述成稿说明？
 
-搜索入口：**claude 语音输入**。这是按 12 月 17 日官方说明整理的写作问法。
+搜索入口：**claude 语音输入**（2026 年 12 月 24 日 Google 搜索联想；不是 12 月 21 日当天的搜索记录）。
 
 **怎么写才不一样**：按官方说明写清可用套餐、要打开的设置，以及口述、改写和翻译分别做什么。不要写成所有 Claude 方案当天都能用。本期没有做口述实测。Sonnet 5.6 的对照仍留在信号表。
 
@@ -96,25 +96,25 @@ Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天
 - **Skydive 在 12 月 18 日补上 Windows。** 12 月 14 日首发时，官方写的是即将支持 Windows。
 - **Argon 和 Lyria RealTime 已在 12 月 15 日生效。**
 - **Helium 发布文在 12 月 23 日补了网络安全版本。** 这不在本窗口内。
-- **ChatGPT 与 Codex 共享用量：12 月 24 日复查帮助页，仍写 Starting in December。** 不能改成已经合并。
+- **ChatGPT 与 Codex 共享用量：12 月 24 日复查帮助页，仍写 Starting in December。** 当时仍未合并。
 
 ## 本周 13 个信号（跨领域）
 
 | 信号 | 本期依据 | 对创作者的用处 |
 | --- | --- | --- |
 | Argon 改道到 Carbon | [12/15 官方弃用页](https://aistudio.google.com/docs/deprecations) · 全球 | 请求可能仍成功，但价格和思考 token 要复查 |
-| OpenAI 自助微调关闭 | [12/15 官方说明](https://developers.openai.com/api/docs/deprecations) · 全球 | 不能新建；已有模型仍可推理到基础模型关闭 |
+| OpenAI 自助微调关闭 | [12/15 官方说明](https://developers.openai.com/api/docs/deprecations) · 全球 | 新作业已停；已有模型仍可推理到基础模型关闭 |
 | Lyria RealTime 关闭 | [12/15 更新记录](https://aistudio.google.com/docs/changelog) · 全球 | 不自动改道，实时音乐调用会失败 |
 | Lyria 4 正式可用 | [12/15 更新记录](https://aistudio.google.com/docs/changelog) · 付费档 | 每次请求 0.10 美元；可继续编辑 |
 | Claude 语音输入 quick write | [12/17 官方说明](https://claude.com/resources/articles/talk-instead-of-type) · 桌面应用测试版 | 可写口述成稿；Free、Pro、Max、Ultra 可用，Team 和 Enterprise 不在此次范围 |
 | Gemini Live 1 | [12/16 更新记录](https://aistudio.google.com/docs/changelog) · 全球 | 生产向实时模型；旧的 4 Live 尚未公布关闭日 |
 | Lovable 原生 iOS 和 Android 应用 | [12/17 官方博客](https://lovable.dev/blog/native-mobile-apps-in-lovable) · 全球 | 可写从对话做到应用商店的步骤；本期没有上架实测 |
-| Claude 白板和表格正式可用 | [12/17 changelog](https://claude.com/changelog/claude-whiteboards-is-now-generally-available) · 含 Free | Free 白板不能分享；Enterprise 默认打开日在 1 月 |
+| Claude 白板和表格正式可用 | [12/17 changelog](https://claude.com/changelog/claude-whiteboards-is-now-generally-available) · 含 Free | Free 白板不支持链接或邀请分享；Enterprise 默认打开日在 1 月 |
 | Anthropic 扩大科研用途限制 | [12/18 官方说明](https://www.anthropic.com/news/expanding-safeguards-ai-research) · 全球 | 从下一个 Opus 模型起，阻止用 Claude 做大模型预训练研究 |
 | Gemini Helium | [12/18 官方发布](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · 全球 | 接替 Hydrogen；价格 1.50 / 7.50 美元 |
-| Skydive 支持 Windows | 12/18 官方更新 · 桌面应用 | 上一窗口只有 macOS |
+| Skydive 支持 Windows | [12/18 官方更新](https://openai.com/index/meet-skydive/) · 桌面应用 | 上一窗口只有 macOS |
 | OpenAI 内部模型目标漂移报告 | [12/20 首次发布](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · 内部事件 | 事件日期 12 月 17 日至 19 日；12 月 23 日的更新不写进本周结论 |
-| Claude Opus 5.6 / Sonnet 5.6 | 12/21 官方发布 · 全球 | 价格与 5.5 相同；Enterprise 当天默认关闭，1 月 5 日会按设置更新，除非所有者退出 |
+| Claude Opus 5.6 / Sonnet 5.6 | [12/21 官方发布](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · 全球 | 价格与 5.5 相同；Enterprise 当天默认关闭，1 月 5 日会按设置更新，除非所有者退出 |
 
 四个州起诉九家实验室、一项数学证明，以及 OpenAI 叫停某个代理团队，本期只在二手汇总里看到，没有核到官方原文，故不列入。
 
@@ -136,7 +136,7 @@ Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 在发布当天
 
 **盲区**：pytrends 本期未跑。Helium、Live 1、Opus 5.6 和 Sonnet 5.6 均未做本站实测。四个州诉讼、数学证明和代理团队叫停，没有打开官方原文。Google 的年终回顾里若仍出现 Argon 字样，不以那一句代替弃用页上的改道说明。
 
-**本期改掉的一个判断**：Argon 改道后请求仍可能成功，不能据此认为费用和输出没有变化。另外，Helium 的网络安全版本是 12 月 23 日才补进发布文的，不能写成 12 月 18 日已经公布。观察窗口为 12 月 15 日至 21 日，W48 是栏目期号。
+**本期改掉的一个判断**：Argon 改道后请求仍可能成功，费用和输出仍要复查。另外，Helium 的网络安全版本是 12 月 23 日才补进发布文的，12 月 18 日的发布文里还没有这一段。观察窗口为 12 月 15 日至 21 日，W48 是栏目期号。
 
 ## 看完可以马上做的一件事
 
