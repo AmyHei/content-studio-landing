@@ -1,0 +1,114 @@
+---
+title: "旧模型开始改道，新模型同一周接上｜本周 13 个跨领域信号"
+date: "2026-12-21"
+excerpt: "12 月 15 日，已有项目对 Gemini 4 Argon 的请求开始自动转到 Carbon，OpenAI 的自助微调接口也在同一天关闭。随后 Gemini Helium 发布，Claude 的白板和表格转为正式可用，Opus 5.6 与 Sonnet 5.6 在 12 月 21 日上线。本期整理 13 个跨领域信号。"
+tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
+lang: "zh"
+cover_image: /blog-covers/niche-radar-2026-12-21.png
+---
+
+> **补写说明**：本稿补写于 2026-12-24（Asia/Shanghai），扫描窗口是 2026-12-15 至 2026-12-21。12 月 22 日及之后的变化只放在「后来怎样」。
+
+12 月 15 日，两件已经预告过的事到了生效日。Gemini 官方弃用页写明：已有项目对 `gemini-4-argon` 的请求，从这一天起自动转到 `gemini-4-carbon`，并按 Carbon 价格计费；新项目不能再调用 Argon。同一天，OpenAI 的自助微调 API 和后台微调页关闭。
+
+随后几天，接口和模型继续换代。12 月 16 日发布 Gemini Live 1。12 月 17 日，Claude 白板和表格转为正式可用。12 月 18 日，Gemini Helium 发布，Skydive 补上 Windows。12 月 21 日，Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6。
+
+这期写给做内容、独立网站和小生意的人。W48 的 13 个信号在下面。先说判断：**先查还在用的旧模型名和已经关掉的接口，再决定要不要换新模型。**
+
+<TLDR>
+
+- **Argon 从 12 月 15 日起改走 Carbon**：官方弃用页写明，已有项目的请求自动转到 `gemini-4-carbon`，按 Carbon 价格计费；AI Studio 里不能再选 Argon，新项目不能调用。官方迁移说明提醒，Carbon 在复杂任务上可能消耗更多思考 token。[弃用页](https://aistudio.google.com/docs/deprecations)
+- **OpenAI 自助微调在 12 月 15 日关闭**：官方弃用说明写明，自助微调 API 和后台微调页在这一天关闭，早于原先的 2027 年 1 月 6 日。已有微调模型仍可用于推理，直到其基础模型关闭。作业历史不再提供。[说明](https://developers.openai.com/api/docs/deprecations)
+- **Lyria RealTime 在 12 月 15 日关闭**：更新记录写明，请求不会自动改道。需要实时流式音乐的集成会直接失败。[更新记录](https://aistudio.google.com/docs/changelog)
+- **Lyria 4 在 12 月 15 日正式可用**：更新记录写明，仅付费档，每次请求 0.10 美元，可生成大约 45 秒到 5 分钟的歌曲，并支持后续编辑。输出带 SynthID 和 C2PA 信息。[更新记录](https://aistudio.google.com/docs/changelog)
+- **Gemini Live 1 和 Live Duplex 1 在 12 月 16 日发布**：Live 1 面向生产环境的实时语音和视频；Duplex 1 在 `v1beta` 上提供全双工对话。`gemini-4-live` 对已有集成仍保持可用，没有公布关闭日期。[更新记录](https://aistudio.google.com/docs/changelog)
+- **Claude 白板和表格在 12 月 17 日正式可用**：changelog 写明，两者从 11 月的 beta 转出，并向包括 Free 在内的方案滚动。Free 方案的白板不能用链接或邀请分享。Enterprise 对尚未选择设置的组织，默认打开日期是 2027 年 1 月 6 日。[changelog](https://claude.com/changelog/claude-whiteboards-is-now-generally-available)
+- **Gemini Helium 在 12 月 18 日发布**：官方称它接替 Hydrogen，面向高并发和日常复杂任务，价格为每百万输入 1.50 美元、输出 7.50 美元。速度和成本数字是厂商口径。文章后来在 12 月 23 日补了网络安全版本，那是窗口之后的更新。[原文](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- **Claude Opus 5.6 和 Sonnet 5.6 在 12 月 21 日发布**：官方称两者输入输出价格与 5.5 相同，Sonnet 5.6 成为 Free 方案的默认模型。付费方案在 12 月 21 日至 1 月 3 日期间，符合条件的用量上限最高可到 2 倍。[原文](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+</TLDR>
+
+## 三个判断
+
+**一、自动改道不等于账单和行为都不变。**
+
+Argon 的请求不会直接失败，而是转到 Carbon。官方同时提醒，Carbon 可能消耗更多思考 token，从而增加输出费用和延迟。已经写死 Argon 的项目，应该改模型名，并复查 `thinking_level`、输出上限和超时。
+
+Lyria RealTime 则相反：关闭后不会自动改道。还在调用实时音乐接口的项目，要先停用或改到官方给出的非实时型号。
+
+**二、关掉的是新建入口，不是所有旧结果立刻失效。**
+
+OpenAI 自助微调关闭后，不能再创建新作业，也不能再按作业编号查看历史。已经训好的模型仍可推理，直到对应基础模型关闭。官方举例：基于 `gpt-4.1-2025-04-14` 的微调模型，关闭日是 2027 年 1 月 14 日。
+
+**三、新模型可以试，但先看默认模型和套餐。**
+
+Sonnet 5.6 成为 Free 方案默认模型，不等于 Enterprise 已经自动打开。官方 changelog 写明，Enterprise 默认关闭，要由所有者打开。Helium 的价格与此前 Hydrogen 的公开价格相同，但这是价目表上的数字，不是每位用户的实际账单。
+
+## 本期最该动手的 3 个选题
+
+本期没有跑 pytrends。
+
+### ① 先做：还在调用 gemini-4-argon 的项目，改道之后要检查什么？
+
+**给谁看**：产品或脚本里仍写着 Argon 的人。
+
+**怎么写**：按官方说明列出自动改道、价格、思考 token 和需要复查的参数。不要把“请求没有失败”写成“费用和输出都没变”。本期没有替读者检查任何项目。
+
+### ② 再做：还依赖 OpenAI 自助微调的流程，关闭后还能做什么？
+
+**给谁看**：曾经用后台或 API 创建过微调作业的人。
+
+**怎么写**：分开写三件事：不能再新建、已有模型仍可推理、基础模型另有关闭日。不要写成所有微调模型已经停用。本期没有检查任何组织的模型列表。
+
+### ③ 有条件再做：同一篇稿，Sonnet 5.6 和原来的默认模型差在哪里？
+
+**适合谁做**：已经在用 Claude，并且能切换模型的人。
+
+**怎么写**：固定一篇稿和验收标准，记录是否可直接用、要改几处、以及套餐是否已经能选到新模型。官方能力描述是厂商口径。本期没有完成这项实测。
+
+## 上期后来怎样
+
+- **Skydive 在 12 月 18 日补上 Windows。** 12 月 14 日首发时，官方写的是即将支持 Windows。
+- **Argon 和 Lyria RealTime 已在 12 月 15 日生效。**
+- **Helium 发布文在 12 月 23 日补了网络安全版本。** 这不在本窗口内。
+- **ChatGPT 与 Codex 共享用量：12 月 24 日复查帮助页，仍写 Starting in December。** 不能改成已经合并。
+
+## 本周 13 个信号（跨领域）
+
+| 信号 | 本期依据 | 对创作者的用处 |
+| --- | --- | --- |
+| Argon 改道到 Carbon | 12/15 官方弃用页 · 全球 | 请求可能仍成功，但价格和思考 token 要复查 |
+| OpenAI 自助微调关闭 | 12/15 官方说明 · 全球 | 不能新建；已有模型仍可推理到基础模型关闭 |
+| Lyria RealTime 关闭 | 12/15 更新记录 · 全球 | 不自动改道，实时音乐调用会失败 |
+| Lyria 4 正式可用 | 12/15 更新记录 · 付费档 | 每次请求 0.10 美元；可继续编辑 |
+| Gemini Decision 2 | 12/15 更新记录 · 全球 | 面向是否判断，输出 token 为零 |
+| Gemini Live 1 | 12/16 更新记录 · 全球 | 生产向实时模型；旧的 4 Live 尚未公布关闭日 |
+| Gemini Live Duplex 1 | 12/16 更新记录 · 预览接口 | 全双工；官方写明不适合常开应用 |
+| Claude 白板和表格正式可用 | 12/17 changelog · 含 Free | Free 白板不能分享；Enterprise 默认打开日在 1 月 |
+| Skills over MCP 正式可用 | 12/18 官方更新 · 全球 | 11 月的 beta 在这一天转正 |
+| Gemini Helium | 12/18 官方发布 · 全球 | 接替 Hydrogen；价格 1.50 / 7.50 美元 |
+| Skydive 支持 Windows | 12/18 官方更新 · 桌面应用 | 上一窗口只有 macOS |
+| Claude Opus 5.6 / Sonnet 5.6 | 12/21 官方发布 · 全球 | 价格与 5.5 相同；Enterprise 默认关闭 |
+| 公众号 AI 写作与限流 | 持续问法 · 中文搜索 | 持续问题，不单开成本周新规 |
+
+四个州起诉九家实验室、一项数学证明，以及 OpenAI 叫停某个代理团队，本期只在二手汇总里看到，没有核到官方原文，故不列入。
+
+## 数据源与盲区
+
+**跑通**：核对 Gemini 弃用页和更新记录、OpenAI 微调弃用说明、Helium 发布文、Claude 白板正式可用 changelog、Opus 5.6 发布页，以及 Skydive 页面上的 12 月 18 日更新。
+
+**盲区**：pytrends 本期未跑。Helium、Live 1、Opus 5.6 和 Sonnet 5.6 均未做本站实测。四个州诉讼、数学证明和代理团队叫停，没有打开官方原文。Google 的年终回顾里若仍出现 Argon 字样，不以那一句代替弃用页上的改道说明。
+
+**本期改掉的一个判断**：Argon 改道后请求仍可能成功，不能据此认为费用和输出没有变化。另外，Helium 的网络安全版本是 12 月 23 日才补进发布文的，不能写成 12 月 18 日已经公布。观察窗口为 12 月 15 日至 21 日，W48 是栏目期号。
+
+## 看完可以马上做的一件事
+
+打开自己还在用的模型名列表，看有没有 `gemini-4-argon`、Lyria RealTime，或仍依赖 OpenAI 微调后台的步骤。有的话，先按官方说明改模型名或停用已经关闭的入口，再决定要不要试 Helium 或 Sonnet 5.6。
+
+<FeaturePick>
+
+- [回看 W47](/blog/niche-radar-2026-12-14) — 7.2、出图和转写同一周更新时先做什么
+- [回看 W46](/blog/niche-radar-2026-12-07) — Carbon 标准档改价后怎样对账单
+- [Markdown 排版工具](/tools/markdown-formatter) — 用一段样稿检查标题、列表和表格
+
+</FeaturePick>

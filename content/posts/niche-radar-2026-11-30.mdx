@@ -1,0 +1,119 @@
+---
+title: "核心更新滚动结束，站点维护先于新模型评测｜本周 13 个跨领域信号"
+date: "2026-11-30"
+excerpt: "11 月 24 日，谷歌官方看板把 11 月核心更新标成滚动完成。同一天，Workspace 的 MCP 服务器和命令行工具进入正式可用，Claude 开始把 Artifact 装成桌面应用。本期整理 13 个跨领域信号，并排出 3 个可动手的选题。"
+tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
+lang: "zh"
+cover_image: /blog-covers/niche-radar-2026-11-30.png
+---
+
+> **补写说明**：本稿补写于 2026-12-24（Asia/Shanghai），扫描窗口是 2026-11-24 至 2026-11-30。正文只写窗口内已能核对的事实；12 月 1 日及之后的变化放在「后来怎样」。
+
+上一期还不能宣布核心更新结束。11 月 24 日，官方看板写明滚动已经完成。同一天，Google 把 Workspace 的 MCP 服务器和命令行工具做成正式可用，并写明从 2027 年 2 月 1 日起，AI 代理访问 Workspace 数据要走这两条路径。
+
+另一边，Claude 让 Artifact 可以装成 Mac 和 Windows 应用；OpenAI 则发布了一份关于 GPT-6 蛋白质设计的预印本说明。工具继续往“能办事”走，但站点这边更该先做的，是把已经结束的更新窗口记完，并核对还在用的接口有没有到期日。
+
+这期写给做内容、独立网站和小生意的人。W45 的 13 个信号在下面。先说判断：**更新已经结束，先把观察记录收口；新能力可以试，但不要把厂商预印本或 beta 写成已经替你做完的事。**
+
+<TLDR>
+
+- **11 月核心更新在 11 月 24 日完成滚动**：官方 Search Status Dashboard 写明，事件从 2026-11-10 10:06 PST 开始，到 2026-11-24 06:03 PST 结束。这仍是常规核心更新，不是一份可立即执行的修复清单。[官方看板](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc)
+- **Workspace MCP 服务器和 CLI 正式可用**：11 月 24 日官方更新写明，Google 托管的 MCP 服务器可连接 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat 和 Tasks；CLI 面向终端、虚拟机和容器。同一篇还写明：AI 代理须改用 MCP 或 CLI，技术强制从 2027 年 2 月 1 日开始；Scaled 档超出免费额度的计费从 2027 年 4 月 1 日开始。[原文](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html)
+- **Claude 可以把 Artifact 装成桌面应用**：11 月 24 日官方说明称，Install as app 在 Claude 的 Mac 和 Windows 客户端以 beta 滚动，覆盖各方案。装上的应用有自己的图标和窗口，需要联网并登录。Enterprise 默认关闭，要由所有者打开。部分 Artifact，包括 Docs、Slides 和 Sheets，当时不能安装。[原文](https://claude.com/resources/articles/install-as-app)
+- **MCP 服务器可以附带 skills**：11 月 24 日 changelog 写明，Skills over MCP 在 Claude 和 Claude Code 进入 beta。Team 和 Enterprise 用 `/login` 时，要管理员打开开关。服务器可以随时改 skill，官方提醒只用信任的服务器。[changelog](https://claude.com/changelog/mcp-servers-now-deliver-skills)
+- **OpenAI 发布 GPT-6 蛋白质设计说明**：11 月 24 日官方文章称，GPT-6 系列可以用推理和代码设计蛋白质形状与序列，而不调用专门的生物学模型来生成这些设计。实验室验证里，专门模型仍参与序列建议和候选筛选。这是概念验证，不是已经可以拿来做治疗的结论。[原文](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/)
+- **Anthropic 说明 Messages API 迁到 Rust**：11 月 25 日官方研究文章称，迁移后每次请求的 CPU 约少 70%，首 token 中位时间约少 20%。这是 Anthropic 自己的迁移结果，不是读者站点的性能数字。[原文](https://www.anthropic.com/research/migrating-api-to-rust)
+- **Carbon 试用价的截止日期落在本窗口最后一天**：11 月 10 日的 API 更新记录写明，Gemini Carbon 试用价每百万输入 2 美元、输出 10 美元，持续到 2026 年 11 月 30 日。新的标准档价格，要到下一窗口的更新记录里才被写成已经生效。[更新记录](https://aistudio.google.com/docs/changelog)
+- **WordPress 7.2 仍按原计划指向 12 月 8 日**：11 月 18 日的 7.1.5 说明已经写明，下一主要版本 7.2 当时计划在 2026 年 12 月 8 日发布。本窗口结束时，这仍是预告，不是已经发布。[7.1.5 说明](https://wordpress.org/news/2026/11/wordpress-7-1-5-release/)
+
+</TLDR>
+
+## 三个判断
+
+**一、核心更新结束后，先收口记录，再决定改不改。**
+
+11 月 24 日官方把滚动标成完成。这不等于每一页的点击都已经回到更新前，也不等于接下来几天不会再有波动。更稳妥的做法，是把更新开始日、结束日，以及 Search Console 里已经变化的查询和页面，收成一份可以复查的记录。
+
+本期没有做站点抽样，因此不能写这次更新对某一类内容站的力度。能确认的是：观察窗口已经有官方结束日。
+
+**二、代理能连上工作区，不等于可以跳过确认和权限。**
+
+Workspace 这周把 MCP 和 CLI 做成正式入口，同时把代理访问的规则写清楚：以后不能再靠直接打 REST API 来让代理读 Workspace 数据。强制日期在 2027 年，不是本周已经切断。对已经在用脚本读邮件或网盘的人，现在要做的是记下自己走的是哪条接口，而不是假设所有集成下周都会停。
+
+Claude 的桌面应用和 MCP skills 都还带着 beta 和权限开关。能装上，和应该给完整电脑权限，是两件事。
+
+**三、研究说明可以当背景，选题仍落在读者能核对的步骤上。**
+
+蛋白质设计预印本和 API 迁移文章，说明模型能力还在往专业任务走。它们很少直接告诉内容作者下一篇该怎么写。更接近动手的，是核心更新收口、WordPress 是否已经打上 7.1.5，以及自己调用的模型名有没有写在即将到期的名单上。
+
+## 本期最该动手的 3 个选题
+
+按“与本站读者的关系、手上有没有证据、能否完成验证”排序。本期没有跑 pytrends，因此没有搜索量或相对涨幅。
+
+### ① 先做：11 月核心更新已经结束，怎样把这三周的变化收成一份记录？
+
+**给谁看**：已经有独立站点，从 11 月 10 日开始看到搜索波动的人。
+
+**怎么写**：先核对官方看板的开始日和结束日，再按查询和页面分开记展示、排名和点击。不要在没有自己数据的情况下，给出“应该改这些页面”的清单。本期没有完成站点抽样。
+
+### ② 再做：还在用 Gemini 2.5 Pro 或 2.5 Flash 的调用，12 月 1 日前要改什么？
+
+**给谁看**：自己的站点、脚本或小工具还在写这两个模型名的人。
+
+**为什么做**：11 月 2 日的 API 更新记录已经写明，这两个模型弃用，并且从 2026 年 12 月 1 日起，请求会自动改道到新的 Flash 型号，同时有破坏性接口变化。本窗口结束时，距离生效只剩一天。
+
+**怎么写**：列出模型名、改道目标和官方迁移说明里的破坏性变化。不要把自动改道写成“什么都不用改”。本期没有替读者检查任何项目。
+
+### ③ 有条件再做：Claude 的 Artifact 装成桌面应用后，权限要怎么选？
+
+**适合谁做**：已经在用 Claude 桌面客户端，并且有一个每天都打开的 Artifact 的人。
+
+**怎么写**：按官方说明区分默认权限、应用权限和完整电脑访问。写明 Anthropic 不会在安装前审查应用，完整访问只应给自己信任的应用。本期没有做安装实测。
+
+## 上期后来怎样
+
+W44 窗口是 11 月 17 日至 23 日。下面只写本窗口内已经能核对的后续。
+
+- **11 月核心更新在 11 月 24 日完成。** 上一期窗口结束时，还不能写成已经结束。
+- **Claude Ship 在 11 月 23 日以 beta 发布**，落在上一窗口最后一天。官方说明面向 Team 和 Enterprise，仓库在 GitHub。Code Review 已经正式可用，PR Steward 和 Claude Approvals 当时是 beta。[原文](https://claude.com/resources/articles/introducing-claude-ship)
+- **ChatGPT 与 Codex 共享用量**：12 月 24 日复查帮助页，仍写 Starting in December。本窗口内不能宣布已经合并。
+
+## 本周 13 个信号（跨领域）
+
+| 信号 | 本期依据 | 对创作者的用处 |
+| --- | --- | --- |
+| 11 月核心更新滚动完成 | 11/24 官方看板 · 全球 | 先收口观察记录，不把结束日写成流量已经恢复 |
+| Workspace MCP 与 CLI 正式可用 | 11/24 官方更新 · 全球 | 记下代理走哪条接口；强制日期在 2027 年 |
+| Claude Install as app beta | 11/24 官方说明 · Mac/Windows | 先看权限层级；Enterprise 默认关闭 |
+| Skills over MCP beta | 11/24 changelog · 全球 | 只用信任的服务器；组织内默认可能是关的 |
+| GPT-6 蛋白质设计预印本 | 11/24 官方说明 · 全球 | 概念验证；实验室步骤仍用了专门模型 |
+| Messages API 迁到 Rust | 11/25 官方研究 · 全球 | 厂商自己的迁移结果，不是读者站点数字 |
+| Carbon 试用价截止日 | 11/10 已公布 · 11/30 到期 | 窗口最后一天是截止日期；新价格见下期 |
+| WordPress 7.2 仍计划 12/8 | 11/18 已公布 · 全球 | 功能版本与 7.1.5 安全更新分开处理 |
+| Gemini 2.5 Pro / Flash 将于 12/1 改道 | 11/02 已公布 · 全球 | 自动改道仍有破坏性变化，要先改模型名 |
+| Working with AI 访谈研究 | 11/23 官方研究 · 全球 | 上一窗口最后一天发布；代码审查成为瓶颈是访谈发现 |
+| Claude Ship beta | 11/23 官方说明 · GitHub | 上一窗口最后一天；审批策略仍由团队自己写 |
+| 公众号 AI 写作与限流 | 持续问法 · 中文搜索 | 持续问题，不单开成本周新规 |
+| 站点版本与模型名核对 | 与读者站点直接相关 | 先查 WordPress 版本和仍在用的模型名 |
+
+Working with AI 与 Claude Ship 的日期是 11 月 23 日，不在本窗口内，列入是因为上一期未发布稿没有覆盖它们，且本窗口开始时它们已经公开。
+
+## 数据源与盲区
+
+**跑通**：核对 Google Search Status、Workspace Updates、Claude Install as app、Skills over MCP changelog、OpenAI 蛋白质设计说明、Anthropic Rust 迁移文章、Gemini API 更新记录，以及 WordPress 7.1.5 说明。
+
+**盲区**：pytrends 本期未跑。Reddit、Product Hunt、Exploding Topics 未作为本期证据。Gemini API 更新记录在 11 月 20 日之后、12 月 1 日之前没有新条目，因此本期没有把“Gemini 本周又发了新模型”写成事实。OpenAI Private Inference、GPT-6.2 计费修正、Google Cogentic 预印本，本期只看到二手汇总，没有打开对应官方页，故不列入。Install as app、Workspace MCP 和蛋白质实验均未做本站复现。
+
+**本期改掉的一个判断**：核心更新在 11 月 24 日结束后，不能写成所有站点流量已经恢复。另外，Workspace 的强制日期是 2027 年 2 月 1 日，不是本周已经切断 REST。观察窗口为 11 月 24 日至 30 日，W45 是栏目期号。
+
+## 看完可以马上做的一件事
+
+打开 Search Status Dashboard，确认 11 月核心更新已经标成完成，然后把这三周 Search Console 里变化最大的查询和页面记下来。如果你的脚本还在调用 `gemini-2.5-pro` 或 `gemini-2.5-flash`，再打开 Gemini API 更新记录，看 12 月 1 日的改道说明。
+
+<FeaturePick>
+
+- [回看 W44](/blog/niche-radar-2026-11-23) — 核心更新尚未结束时该先做什么
+- [回看补写的 W43](/blog/niche-radar-2026-11-16) — 更新开始滚动时怎样记录
+- [Markdown 排版工具](/tools/markdown-formatter) — 用一段样稿检查标题、列表和表格
+
+</FeaturePick>
