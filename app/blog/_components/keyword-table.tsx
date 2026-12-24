@@ -60,7 +60,7 @@ export function KeywordTable(props: Props) {
 
 function SeoVariant({ rows }: { rows: SeoRow[] }) {
   return (
-    <div className="not-prose my-10 overflow-x-auto">
+    <div className="not-prose keyword-table my-10">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b-2" style={{ borderColor: "var(--accent)" }}>
@@ -78,11 +78,11 @@ function SeoVariant({ rows }: { rows: SeoRow[] }) {
                 className="border-b transition-colors hover:bg-[var(--paper-press)]"
                 style={{ borderColor: "var(--divider)" }}
               >
-                <Td mono>{r.keyword}</Td>
-                <Td>
+                <Td mono label="关键词">{r.keyword}</Td>
+                <Td label="意图">
                   <Pill bg={c.bg} fg={c.fg}>{r.intent}</Pill>
                 </Td>
-                <Td soft>{r.idea}</Td>
+                <Td soft label="适合做的内容">{r.idea}</Td>
               </tr>
             );
           })}
@@ -94,62 +94,29 @@ function SeoVariant({ rows }: { rows: SeoRow[] }) {
 
 function TrendVariant({ rows }: { rows: TrendRow[] }) {
   return (
-    <div className="not-prose my-10 overflow-x-auto">
-      <table className="w-full text-left border-collapse min-w-[640px]">
+    <div className="not-prose keyword-table my-10">
+      <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b-2" style={{ borderColor: "var(--accent)" }}>
-            <Th className="w-[3em]">#</Th>
-            <Th>关键词</Th>
-            <Th className="w-[6em]">量级</Th>
-            <Th className="w-[7em]">增长 ▲</Th>
-            <Th className="w-[5em]">地区</Th>
-            <Th>备注</Th>
+            <Th>信号</Th>
+            <Th>本期依据</Th>
+            <Th>对创作者的用处</Th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => {
-            const rc = REGION_COLOR[r.region as Region] ?? REGION_COLOR["全球"];
-            const growthColor = growthColorFor(r.growth);
-            return (
-              <tr
-                key={i}
-                className="border-b transition-colors hover:bg-[var(--paper-press)]"
-                style={{ borderColor: "var(--divider)" }}
-              >
-                <Td mono soft>
-                  {String(i + 1).padStart(2, "0")}
-                </Td>
-                <Td mono>{r.keyword}</Td>
-                <Td>
-                  <span
-                    className="inline-flex items-center gap-1.5 text-[12px]"
-                    style={{ color: "var(--ink-soft)" }}
-                    title={`量级 ${VOLUME_LABEL[r.volume]}`}
-                  >
-                    <span
-                      className="font-mono tracking-tight"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      {VOLUME_BARS[r.volume]}
-                    </span>
-                    <span>{VOLUME_LABEL[r.volume]}</span>
-                  </span>
-                </Td>
-                <Td>
-                  <span
-                    className="font-mono text-[13px] font-semibold tracking-tight"
-                    style={{ color: growthColor }}
-                  >
-                    {r.growth}
-                  </span>
-                </Td>
-                <Td>
-                  <Pill bg={rc.bg} fg={rc.fg}>{r.region}</Pill>
-                </Td>
-                <Td soft>{r.note ?? "—"}</Td>
-              </tr>
-            );
-          })}
+          {rows.map((r, i) => (
+            <tr
+              key={i}
+              className="border-b transition-colors hover:bg-[var(--paper-press)]"
+              style={{ borderColor: "var(--divider)" }}
+            >
+              <Td label="信号">{r.keyword}</Td>
+              <Td soft label="本期依据">
+                {[r.growth, r.region].filter(Boolean).join(" · ")}
+              </Td>
+              <Td soft label="对创作者的用处">{r.note ?? "—"}</Td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -171,32 +138,55 @@ function Th({
 }) {
   return (
     <th
-      className={`py-3 px-3 text-[10px] font-bold tracking-[0.22em] uppercase ${className}`}
-      style={{ color: "var(--ink-muted)" }}
+      className={`py-3 px-3 text-[13px] font-bold tracking-[0.04em] ${className}`}
+      style={{ color: "var(--ink)" }}
     >
       {children}
     </th>
   );
 }
 
+function renderCell(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g);
+  return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    if (!match) return <span key={index}>{part}</span>;
+    return (
+      <a
+        key={index}
+        href={match[2]}
+        className="underline underline-offset-2"
+        style={{ color: "var(--accent)" }}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {match[1]}
+      </a>
+    );
+  });
+}
+
 function Td({
   children,
   mono,
   soft,
+  label,
 }: {
   children: React.ReactNode;
   mono?: boolean;
   soft?: boolean;
+  label?: string;
 }) {
   const cls = mono
-    ? "py-3.5 px-3 font-mono text-[13px] font-medium align-top"
-    : "py-3.5 px-3 text-[14px] align-top";
+    ? "py-3.5 px-3 font-mono text-[15px] font-medium align-top"
+    : "py-3.5 px-3 text-[15px] align-top";
   return (
     <td
       className={cls}
+      data-label={label}
       style={{ color: soft ? "var(--ink-soft)" : "var(--ink)" }}
     >
-      {children}
+      {typeof children === "string" ? renderCell(children) : children}
     </td>
   );
 }
@@ -212,7 +202,7 @@ function Pill({
 }) {
   return (
     <span
-      className="inline-block px-2 py-0.5 rounded-sm text-[11px] font-semibold tracking-wider"
+      className="inline-block px-2 py-0.5 rounded-sm text-[12px] font-semibold tracking-wider"
       style={{ background: bg, color: fg }}
     >
       {children}

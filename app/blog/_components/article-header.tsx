@@ -13,6 +13,7 @@ export function ArticleHeader({
   tags,
   category = "趋势雷达",
   coverImage,
+  archiveHref,
 }: {
   title: string;
   excerpt?: string;
@@ -20,13 +21,14 @@ export function ArticleHeader({
   tags?: string[];
   category?: string;
   coverImage?: string | null;
+  archiveHref?: string;
 }) {
   // 估算阅读时长 (按 400 字/分钟保守值)
   // 实际值由调用方传入更准, 这里给个 placeholder
   return (
-    <header className="not-prose pt-12 md:pt-16 pb-10 max-w-[688px] mx-auto px-6">
+    <header className="not-prose pt-6 md:pt-16 pb-8 max-w-[688px] mx-auto px-6">
       {/* breadcrumb */}
-      <div className="flex items-center gap-3 mb-10 text-[11px] tracking-[0.18em] uppercase font-semibold">
+      <div className="flex items-center gap-3 mb-6 md:mb-10 text-[12px] tracking-[0.12em] font-semibold">
         <Link
           href="/blog"
           className="hover:underline"
@@ -35,12 +37,18 @@ export function ArticleHeader({
           ← 全部文章
         </Link>
         <span style={{ color: "var(--divider)" }}>/</span>
-        <span style={{ color: "var(--accent)" }}>{category}</span>
+        {archiveHref ? (
+          <Link href={archiveHref} className="hover:underline" style={{ color: "var(--accent)" }}>
+            {category}
+          </Link>
+        ) : (
+          <span style={{ color: "var(--accent)" }}>{category}</span>
+        )}
       </div>
 
       {/* date small caps */}
       <div
-        className="text-[11px] font-mono tracking-[0.18em] uppercase mb-6"
+        className="text-[12px] font-mono tracking-[0.12em] mb-6"
         style={{ color: "var(--ink-muted)" }}
       >
         {date}
@@ -73,7 +81,7 @@ export function ArticleHeader({
           {tags.map((t) => (
             <span
               key={t}
-              className="text-[11px] tracking-wider px-2.5 py-1 border rounded-sm"
+              className="text-[12px] tracking-wider px-2.5 py-1 border rounded-sm"
               style={{
                 color: "var(--ink-muted)",
                 borderColor: "var(--divider)",

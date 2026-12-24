@@ -1,7 +1,7 @@
 ---
-title: 12 月共享额度预告之外，AI 长任务还缺什么｜本周 13 个 AI 观察项
+title: "12 月共享额度预告之外，AI 长任务还缺什么｜本周 10 个跨领域信号"
 date: '2026-11-04'
-excerpt: ChatGPT 与 Codex 预告共享额度，Claude 更新长对话接口，模型来源证明和权重编程研究也进入讨论。本期从费用、连续工作与结果验证三个角度，把 13 个 AI 观察项串起来，附 3 个可继续动手的选题。
+excerpt: "ChatGPT 与 Codex 预告共享额度，Claude 更新长对话接口，模型来源证明和权重编程研究也进入讨论。"
 tags:
 - 趋势雷达
 - SEO
@@ -11,27 +11,19 @@ tags:
 lang: zh
 cover_image: /blog-covers/niche-radar-2026-11-04.png
 ---
-> **11 月 10 日更新说明**：新闻与词池保留本期日期的历史记录；选题顺序、检查表和“后来怎样”是本次补充。未完成的实测明确标注，不把后来的发现写成当时结论。
+本周结论：**ChatGPT 与 Codex 预告共享额度，Claude 更新长对话接口，模型来源证明和权重编程研究也进入讨论。**
 
+本周先看这三件事：
+
+- ① 先做：一个任务的成本记录入口
+- ② 有实测数据再做：同任务成本比较
+- ③ 有设备与地区条件再做：Apple 功能核对
 
 这一周的 AI 消息，一头在重新计算额度，另一头在试着让长任务更连贯、结果更可核实。
 
 从 ChatGPT / Codex 的共享用量预告，到 Claude 长对话接口，再到模型来源证明，变化已经不只发生在回答得好不好这一件事上。
 
 这是 W41 的周中阶段版，观察到 11 月 4 日，按当期要求只看 AI：**工具能连续做事之后，费用、过程和结果也需要放到同一张记录里。**
-
-<TLDR>
-
-- **ChatGPT 与 Codex 预告十二月共享额度**：涉及 Plus、Pro、Business，Instant 不占这份用量。当期尚未生效，不能按预告替读者计算未来能完成多少任务。[官方说明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)
-- **Claude 长对话接口减少重复上传历史**：11 月 2 日的 Message Threads beta 允许后续请求提交增量，但应用仍需保存历史并处理线程失效。[文档](https://platform.claude.com/docs/en/build-with-claude/message-threads)
-- **证明“由哪个模型生成”开始有研究方案**：11 月 2 日的 FlashProve 研究讨论可验证推理。来源证明与回答是否正确是两个问题。[研究](https://www.anthropic.com/research/provable-inference)
-- **水印也不能替代事实核查**：Claude 11 月 3 日更新部分文本水印覆盖；具体模型、平台和参数存在边界，不能泛化到所有输出。[文档](https://platform.claude.com/docs/en/build-with-claude/text-watermark)
-- **并行 Agent 给基础设施带来的压力更具体了**：OpenAI 的 Pando 工程文报告内部 Git 推送中位延迟下降近八成。这是特定系统结果，不是每位用户都能获得的效率提升。[原文](https://openai.com/index/scaling-git-at-openai/)
-- **权重编程的演示，要连同实验条件读**：研究、个人复现与批评分别涉及不同模型和工具条件；不能合并成“AI 已经能普遍自我改进”。[研究](https://rikiyat.github.io/blog/weight-space-programming/)、[拆解](https://honnibal.dev/blog/astra-read-write-misleading)
-- **中国地区的功能开放，日期需要拆开看**：Apple 10 月 31 日公告、11 月 4 日测试与十二月正式计划是不同节点；DeepSeek 功能页面也不等于本周首发记录。[Apple 公告](https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/)
-- **产品讨论不都等于已确认事件**：Postman 插件授权是用户报告，尚不能认定数据外泄；Gemini Carbon 的公告日期为 10 月 28 日，列作持续观察。全文为当期公开来源搜索整理。
-
-</TLDR>
 
 ## 三个判断
 
@@ -51,7 +43,7 @@ Message Threads 改变的是对话历史的传输；Pando 处理的是特定规�
 
 **能开始工作和能可靠地接着工作，是两项需要分别测试的能力。** 官方发布可以说明功能存在，真正的恢复体验仍要靠实际任务验证。
 
-**三、来源、实验能力和交付正确性，不能用同一份证据代替。**
+**三、来源、实验能力和交付正确性，要分别用对应的证据。**
 
 FlashProve 研究的是推理来源；水印涉及输出识别；权重编程则需要看具体实验设置。把这些消息堆在一起，很容易得到一个比任何单项证据都强的“模型已经可信”判断。
 
@@ -107,46 +99,51 @@ FlashProve 研究的是推理来源；水印涉及输出识别；权重编程则
 | 任务进行中 | 模型、模式、起止时间与重试 | 模型等待时间与人工修改时间 |
 | 任务结束 | 事实核查和交付检查结果 | 生成次数与真正完成的任务数 |
 
-**本期没有生成跨平台成本排名。** 额度无法换算为金额时，保留平台原始单位；即使费用更低，验收未通过也不能写成更划算。涉及续接能力，还需另测中断恢复，不用一次顺畅演示替代。
+**本期没有生成跨平台成本排名。** 额度无法换算为金额时，保留平台原始单位；即使费用更低，验收未通过就不算更划算。涉及续接能力，还需另测中断恢复，不用一次顺畅演示替代。
 
-## 后来怎样（11 月 10 日补充）
+## 上期后来怎样（11 月 10 日补充）
 
-- **共享用量仍是十二月安排。** 11 月 9 日复查[OpenAI 官方说明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)，页面仍写十二月起共享。当前可做的是留下任务基线，不能宣布本周已经生效或已经省钱。
-- **Message Threads 仍为 Beta。** 11 月 9 日[官方文档](https://platform.claude.com/docs/en/build-with-claude/message-threads)仍标注没有列出、读取或删除线程的 API。应用侧的历史记录和恢复方案不能省略；本轮未做延迟跑分。
+- **共享用量仍是十二月安排。** 11 月 9 日复查[OpenAI 官方说明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)，页面仍写十二月起共享。当前可做的是留下任务基线。本周尚未生效，也还没有省钱记录。
+- **Message Threads 仍为 Beta。** 11 月 9 日[官方文档](https://platform.claude.com/docs/en/build-with-claude/message-threads)仍标注没有列出、读取或删除线程的 API。应用侧的历史记录和恢复方案仍要自己保留；本轮未做延迟跑分。
 - **两个成本词的处理有了明确顺序。** 先完成一份记录入口，积累相同任务的数据，再决定是否单开比较文章。这是本轮编辑决策，不是已经完成搜索结果竞争分析。
 
-## 本周 13 个 AI 观察项
+## 本周 10 个信号（跨领域）
 
-分数、名次、日期和搜索联想保留当期口径；均不等于绝对搜索量，不能放在同一尺度上排名。
+分数、名次、日期和搜索联想保留当期口径。主表只保留观察窗口 11 月 2 日至 4 日内的信号。Apple 这一行计入，是因为测试窗口落在 11 月 4 日；公告本身在 10 月 31 日。
 
-| 信号 | 当期依据 | 对读者的用处 |
+| 信号 | 本期依据 | 对创作者的用处 |
 | --- | --- | --- |
-| ChatGPT / Codex 共享额度 | 12 月预告 · 全球 | Plus、Pro、Business；尚未生效 |
-| Instant 聊天用量边界 | 同一公告子项 · 全球 | 官方说 Instant 不占共享额度 |
-| Claude Message Threads | 11/02 更新 · 全球 | 长对话只发增量，仍需自存历史 |
-| Claude 文本水印 | 11/03 更新 · 全球 | 限定模型与平台，参数有例外 |
-| FlashProve 推理证明 | 11/02 研究 · 全球 | 证明模型来源，不证明答案正确 |
-| Pando：Git 推送延迟 | 11/02 工程文 · 全球 | 内部中位延迟降近八成 |
-| Weight-Space Programming | 11/02 研究 · 全球 | 小网络识别与模型修改须分开 |
-| Qwen 本地权重识别复现 | 11/03 个人实验 · 全球 | 小样本，不能外推通用自我改进 |
-| DeepSeek Creator Mode | 持续观察 · 中国 | 官网有聊天造插件，不宣称本周首发 |
-| Apple 智能中国版 | 11/04 测试窗口 · 中国 | 10/31 公告，12 月计划正式推出 |
-| Gemini 4 Carbon | 10/28 旧闻纠偏 · 全球 | 分阶段开放，不能写公众已可用 |
-| Postman 插件授权争议 | 10/25 报告，本周讨论 · 全球 | 用户报告待复现，不等于数据外泄 |
-| NVIDIA Auto Ontology | 本周 HN 再发现 · 全球 | 语义图上下文框架，非确认本周首发 |
+| ChatGPT / Codex 共享额度 | [官方说明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) · 12 月预告 · 全球 | Plus、Pro、Business；尚未生效 |
+| Instant 聊天用量边界 | [同一官方说明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) · 全球 | 官方说 Instant 不占共享额度 |
+| Claude Message Threads | [11/02 文档](https://platform.claude.com/docs/en/build-with-claude/message-threads) · 全球 | 长对话只发增量，仍需自存历史 |
+| Claude 文本水印 | [11/03 文档](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · 全球 | 限定模型与平台，参数有例外 |
+| FlashProve 推理证明 | [11/02 研究](https://www.anthropic.com/research/provable-inference) · 全球 | 证明模型来源，不证明答案正确 |
+| Pando：Git 推送延迟 | [11/02 工程文](https://openai.com/index/scaling-git-at-openai/) · 全球 | 内部中位延迟降近八成 |
+| Weight-Space Programming | [11/02 研究](https://rikiyat.github.io/blog/weight-space-programming/) · 全球 | 小网络识别与模型修改须分开 |
+| Qwen 本地权重识别复现 | 11/03 个人实验 · 全球 · 未找到可核对来源 | 小样本，结论只覆盖这次实验 |
+| Apple 智能中国版 | [10/31 公告](https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/) · 11/04 测试窗口 · 中国 | 10/31 公告，12 月计划正式推出 |
+| NVIDIA Auto Ontology | 本周 HN 再发现 · 全球 · [官方仓库](https://github.com/NVIDIA/auto-ontology) | 语义图上下文框架，非确认本周首发 |
 
+Gemini 4 Carbon 的公告日期是 10 月 28 日，Postman 插件授权报告的日期是 10 月 25 日，都早于观察窗口 11 月 2 日至 4 日，不计入主表。这两行目前也没有打开到可核对的原始页面。DeepSeek Creator Mode 只核到功能，没有核到 11 月 2 日至 4 日内的首次发布，也不计入主表。主表现有 10 行。
 
 ## 数据源与盲区
 
 **当期记录**：HN top 50、Google US RSS，以及官方新闻、接口文档、研究作者文章和原始 issue。百度热搜与 trends24 已打开，但本期依当时要求只整理 AI，观察窗口为 11 月 2—4 日。
 
-**盲区**：Google 联想 8 个种子中仅 2 个成功，其余是 TLS 失败，不能写成空返回。pytrends、Reddit、Product Hunt 未执行，没有搜索增长率或市场规模数据。两个成本入口词的搜索意图是否重合仍待核。
+**盲区**：Google 联想 8 个种子中仅 2 个成功，其余是 TLS 失败，不是空返回。pytrends、Reddit、Product Hunt 未执行，没有搜索增长率或市场规模数据。两个成本入口词的搜索意图是否重合仍待核。
 
-**本期改掉的判断**：Carbon 的公告在 10 月 28 日；Apple 的公告与测试时间不同；DeepSeek 仅核到功能，没有核到本周首次发布。权重识别、工具辅助修改与通用自主改进也不能画等号。13 个观察项包含同一共享额度公告的子项，不等于 13 次独立发布。
+**本期改掉的判断**：Carbon 的公告在 10 月 28 日；Apple 的公告与测试时间不同；DeepSeek 仅核到功能，没有核到本周首次发布。权重识别、工具辅助修改与通用自主改进是三件不同的事。原文的 13 个观察项包含同一共享额度公告的子项，不等于 13 次独立发布。主表按窗口收成 10 行。
 
-## 看完先做哪一步
+## 看完可以马上做的一件事
 
 先完成一件任务并留下可核对的记录。等十二月规则实际开放后，用相同任务再测一次，才有条件讨论变化。
+
+<details>
+<summary>写作说明</summary>
+
+**11 月 10 日更新说明**：新闻与词池保留本期日期的历史记录；选题顺序、检查表和“后来怎样”是本次补充。未完成的实测明确标注，不把后来的发现写成当时结论。
+
+</details>
 
 <FeaturePick>
 

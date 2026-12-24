@@ -44,6 +44,7 @@ function getPageLastMod(urlPath) {
     "/tools/title-generator": "app/tools/title-generator/page.tsx",
     "/tools/word-counter": "app/tools/word-counter/page.tsx",
     "/blog": "app/blog/page.tsx",
+    "/blog/radar": "app/blog/radar/page.tsx",
   };
 
   const sourceFile = routeMap[urlPath];

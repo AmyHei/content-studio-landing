@@ -15,7 +15,7 @@ export function FeaturePick({ children }: { children: React.ReactNode }) {
       <div className="flex items-center gap-3 mb-6">
         <div className="h-px flex-1" style={{ background: "var(--divider)" }} />
         <span
-          className="text-[10px] font-bold tracking-[0.22em] uppercase"
+          className="text-[12px] font-bold tracking-[0.12em]"
           style={{ color: "var(--ink-muted)" }}
         >
           编辑推荐
@@ -24,7 +24,7 @@ export function FeaturePick({ children }: { children: React.ReactNode }) {
       </div>
 
       <p
-        className="text-center text-[13px] mb-7"
+        className="text-center text-[14px] mb-7"
         style={{ color: "var(--ink-muted)" }}
       >
         如果这篇周报对你有帮助, 试试 AutoContent 的这几个功能 / 工具:

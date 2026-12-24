@@ -72,14 +72,14 @@ function SideCard({
         style={{ borderColor: accent }}
       >
         <div
-          className="text-[10px] font-bold tracking-[0.24em] uppercase mb-1"
+          className="text-[12px] font-bold tracking-[0.12em] mb-1"
           style={{ color: accent }}
         >
           {side.title}
         </div>
         {side.subtitle && (
           <div
-            className="text-[11px]"
+            className="text-[13px]"
             style={{ color: "var(--ink-muted)" }}
           >
             {side.subtitle}

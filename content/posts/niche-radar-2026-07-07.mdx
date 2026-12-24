@@ -1,29 +1,100 @@
 ---
-title: "本周 niche 雷达 W27｜你用 AI「一把梭」做的小工具正在欠安全债(45% 带漏洞、有人 3 天泄 150 万条 token)+ 国产 GLM 5.2 把闭源大模型利润打到 1/6 + 26 个可立刻动手的 SEO 长尾词"
+title: "用 AI 一把梭做的小工具正在欠安全债｜本周 12 个跨领域信号"
 date: "2026-07-07"
-excerpt: "本周最硬的两条都压在 AI 工具的『第二波』上。一是 vibe coding 的安全债正在爆:Veracode 测 100+ 模型发现 45% 的 AI 生成代码带 OWASP Top 10 漏洞、Georgia Tech 单月追踪到 35 个直接归因 AI 编码工具的 CVE、一个『没写一行代码』纯 AI 搭的社交网 Moltbook 上线 3 天就被扒出泄露整个生产库(150 万 API token),外加 slopsquatting 抢注幻觉包、Anthropic 官方 MCP SDK 命令注入波及 20 万实例——『你一把梭做的小工具/小站到底安不安全』中英通吃、正戳独立开发者。二是智谱开源的 GLM-5.2(744B/MIT、2026-06-16 发布)在多个 coding 基准上超 GPT-5.5、价格只有六分之一,且改个 base URL 就能让 Claude Code 直接跑它——『开源国产模型把闭源利润打崩』登上 HackerNews。另有本地小模型下沉边缘、离线/非 AI/自托管工具持续走红、在家测全基因组平民化、除湿机能不能降温、UGC 副业申请潮。本周从 HackerNews 前 50 + 百度实时热搜 + pytrends 跨 12 领域 + Reddit OAuth + WebSearch 搜索整理出 9 个领域的机会窗口,衍生 26 个可立刻动手的 SEO 长尾词。"
+excerpt: "本周最硬的两条都压在 AI 工具的『第二波』上。"
 tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
 lang: "zh"
 cover_image: /blog-covers/niche-radar-2026-07-07.png
 ---
+本周结论：**本周最硬的两条都压在 AI 工具的『第二波』上。**
+
+本周先看这三件事：
+
+- ① 先做：AI 写出来的代码，发布前要查哪些漏洞
+- ② 再做：AI 生成的代码，发布前按什么顺序自查
+- ③ 有条件再做：自己做的小工具，上线前怎么加固
 
 每周一更新的 niche 雷达。我每周扫 HackerNews 前 50 + 百度实时热搜 + pytrends 跨 12 领域英文种子词 + Reddit OAuth + Google/百度 autocomplete + 跨领域 WebSearch,用「不预设方向」的种子词**搜索整理**出本周值得加进 SEO 候选清单的真实信号——这一步是 AI 帮我把多个池子的原始数据汇总去重、交叉核查、对最强信号逐条事实核实,不是凭空生成趋势。
 
 这一期两条主线都指向同一个母题:**AI 工具「能用」之后,第二波问题来了——可靠不可靠、划不划算、私有还是开源。** 第一条最戳独立开发者:过去一年大家用 AI「一把梭」(vibe coding)做小工具、小站爽到飞起,但安全债这周集中引爆了——Veracode 测过 100 多个模型,发现 **45% 的 AI 生成代码带 OWASP Top 10 漏洞**,且这个比例「vendor 天天说改进了」却纹丝不动;Georgia Tech 的 Vibe Security Radar 单月(2026-03)就追踪到 **35 个直接归因于 AI 编码工具的 CVE**,估计真实数是 5-10 倍;最出圈的案例是 Moltbook——一个创始人公开说「我没写一行代码」、纯靠 AI 搭起来的 AI 社交网,2026-01-28 上线,**3 天内**就被 Wiz 的研究员扒出暴露了整个生产数据库,含 150 万条 API token、3.5 万邮箱和私信。第二条是智谱 GLM-5.2 把开源权重模型往「打崩闭源利润」又推了一大步(下面细说)。下面 9 个领域的真实信号 + 26 个 SEO 长尾词,你大概能挑出 1-2 个能写一篇内容的 niche。
 
-<TLDR>
-  - **本周最强信号:vibe coding 的安全债集中引爆**。Veracode 测 100+ 模型发现 45% AI 生成代码带 OWASP Top 10 漏洞;Georgia Tech 单月追踪 35 个归因 AI 编码工具的 CVE(真实数估 5-10 倍);「没写一行代码」的 AI 社交网 Moltbook 上线 3 天泄露整个生产库(150 万 API token/3.5 万邮箱);还有 slopsquatting(约 20% 生成代码引用不存在的包→攻击者抢注恶意包)、Anthropic 官方 MCP SDK 命令注入波及 20 万实例(Cursor/Windsurf/Claude Code/Copilot 全中)。「你一把梭做的东西安不安全/怎么自查」中英通吃、正戳独立开发者
-  - **国产开源逼宫第二季:GLM 5.2 把价格打到 1/6**。智谱 Z.ai 的 GLM-5.2(2026-06-16 发布、开源 744B/40B active、1M 上下文、MIT)在多个 long-horizon coding 基准上超 GPT-5.5,API 只要 $1.4/$4.4(GPT-5.5 约 $5/$30、Opus 约 $5/$25);杀招是它给 OpenAI/Anthropic 兼容 endpoint——**改个 base URL 就能让 Claude Code / Codex 直接跑 GLM**,迁移成本几乎为零。「GLM 5.2 怎么本地部署/换后端/对比 Opus」工程师长尾稳,且是能穿透中英两圈的国产 AI 硬信号
-  - **AI 从云端往本地/边缘下沉**。IEEE「小型 AI 模型在网络不稳的地方走红」、AMD Ryzen AI Halo $4k 本地 AI 开发套件(275 票)、Ternlight 7MB 浏览器里跑的 embedding 模型(WASM)、CoMaps 离线开源地图(312 票)——「笔记本能不能本地跑大模型/离线 AI 工具」是 GLM 本地化的配套长尾
-  - **离线 / 无注册 / 非 AI / 自托管工具继续涨(续 W26)**。本周新接通的 Reddit 又捞到:零注册离线 PDF 编辑器 10 万下载、「找不到不含 AI 的 logo 工具就自己做了一个」、自托管 Obsidian 替代、NAS vs 云存 2TB 家庭照片——隐私 + 数据主权卖点,独立开发者工具横评稳
-  - **在家测全基因组平民化**。HN「我在厨房桌上用 Nanopore MinION 给自己测了全基因组」+「给工程师的基因组学入门」(238 票)+ 胚胎精准编辑研究;WebSearch 实锤:临床级 30X 全基因组已跌破 $500、MyHeritage 首家大规模转全基因组、市场 2025 年 $373 亿→2034 年预计 $939 亿——新兴消费科技 niche
-  - **季节家居 informational 稳定复现**。pytrends「除湿机能不能给房间降温(will a dehumidifier cool a room)」一整串上升,续 W25 除湿防潮 / W26 高温线;「best robot lawn mower without perimeter wire(无边界线割草机器人)」+300,产品横评 affiliate
-  - **副业信号:UGC creator 申请潮**。pytrends「apply to be a ugc creator」暴涨 +30600,creator economy 门槛型副业,「怎么成为 UGC 创作者/怎么接单」信息型长尾
-  - **就业焦虑第 N 季:「还要不要学编程」**。HN「学编程仍然值得(101 票)」对上「企业采用 AI 后反而多招人(Ramp 数据)」「AI 的 ROI 在科技行业之外的跑道更长(Apollo)」——AICareerSync 那条线的搜索侧回声
-  - **每周必读的隐藏陷阱**:本周百度前 50 大半是世界杯(西班牙补时绝杀葡萄牙、C罗告别)、湖北广西暴雨龙卷防汛、七七事变、中日/地缘——热度数字吓人但 24 小时到一周归零,**一个 SEO niche 都不是**;Google 每日热搜 RSS 与 X(trends24)本周双双 403,是本期盲区
-</TLDR>
+## 三个判断
 
-## 数据源 + 扫描方法(每期固定模块)
+**1、本周最强信号:vibe coding 的安全债集中引爆**
+
+Veracode 测 100+ 模型发现 45% AI 生成代码带 OWASP Top 10 漏洞;Georgia Tech 单月追踪 35 个归因 AI 编码工具的 CVE(真实数估 5-10 倍);「没写一行代码」的 AI 社交网 Moltbook 上线 3 天泄露整个生产库(150 万 API token/3.5 万邮箱);还有 slopsquatting(约 20% 生成代码引用不存在的包→攻击者抢注恶意包)、Anthropic 官方 MCP SDK 命令注入波及 20 万实例(Cursor/Windsurf/Claude Code/Copilot 全中)。「你一把梭做的东西安不安全/怎么自查」中英通吃、正戳独立开发者
+
+**2、国产开源逼宫第二季:GLM 5.2 把价格打到 1/6**
+
+智谱 Z.ai 的 GLM-5.2(2026-06-16 发布、开源 744B/40B active、1M 上下文、MIT)在多个 long-horizon coding 基准上超 GPT-5.5,API 只要 $1.4/$4.4(GPT-5.5 约 $5/$30、Opus 约 $5/$25);杀招是它给 OpenAI/Anthropic 兼容 endpoint——**改个 base URL 就能让 Claude Code / Codex 直接跑 GLM**,迁移成本几乎为零。「GLM 5.2 怎么本地部署/换后端/对比 Opus」工程师长尾稳,且是能穿透中英两圈的国产 AI 硬信号
+
+**3、AI 从云端往本地/边缘下沉**
+
+IEEE「小型 AI 模型在网络不稳的地方走红」、AMD Ryzen AI Halo $4k 本地 AI 开发套件(275 票)、Ternlight 7MB 浏览器里跑的 embedding 模型(WASM)、CoMaps 离线开源地图(312 票)——「笔记本能不能本地跑大模型/离线 AI 工具」是 GLM 本地化的配套长尾
+
+## 本期最该动手的 3 个选题
+
+以下三条沿用本期长尾词清单里已经写下的入口和写法。
+
+### ① 先做：AI 写出来的代码，发布前要查哪些漏洞
+
+搜索入口：**vibe coding 安全**（2026 年 12 月 24 日 Google 搜索联想；不是 7 月 7 日当天的搜索记录。本期原文记录的入口是「vibe coding 安全债 / AI 生成代码漏洞」。）
+
+**怎么写才不一样**：用本期已经记下的案例盘点安全债。每个案例写清来源和日期，不把讨论热度写成漏洞数量。
+
+### ② 再做：AI 生成的代码，发布前按什么顺序自查
+
+搜索入口：**ai 生成代码 发布前 怎么自查**（本期原文长尾词清单）。
+
+**怎么写才不一样**：独立开发者发布前自查清单，覆盖环境变量、硬编码密钥和 XSS。用一个自己的仓库走一遍。
+
+### ③ 有条件再做：自己做的小工具，上线前怎么加固
+
+搜索入口：**how to secure a vibe coded app**（本期原文记录的 autocomplete 问法）。
+
+**怎么写才不一样**：按发布前检查写加固步骤。厂商报告里的比例要标明口径，不写成自己测过的结果。
+
+## 本期可直接使用的检查表
+
+先固定一件本周就能做完的小事，再决定要不要追新工具。
+
+| 检查项 | 怎样验收 | 记录什么 |
+| --- | --- | --- |
+| 题目能否直接写成一篇 | 读者看完知道下一步做什么 | 搜索入口和准备核对的来源 |
+| 事实是否落在本期窗口 | 日期、产品名和原文链接能对上 | 窗口外的变化放到后来怎样 |
+| 结论能否复查 | 换一个人按同一来源能得到同样判断 | 没做成的实测单独标明 |
+
+[下载雷达核对记录表（CSV）](/downloads/radar-source-checklist.csv)。空项要实际核对后再填。
+
+## 上期后来怎样
+
+原文结尾写了上一期 [W26 欧洲高温→中国便携空调卖爆专题](/blog/niche-radar-2026-06-29)，并写明上期的离线/隐私线，本周被 vibe coding 安全债和自托管工具接了下去。窗口之后的变化，不写回本期当时的判断。
+
+## 本周 12 个信号（跨领域）
+
+本期原文列出 12 个信号，下面全部保留。
+
+下表 12 行,按「领域多样性 + 信号强度」排序——**不**按单一增长率排,因为不同数据源的"增长"含义不同(HN 是票数 / 评论、pytrends 是 rising 指数、百度是热度、autocomplete 是成熟度、WebSearch 是引用强度)。每行的「备注」列告诉你**这个机会窗口适合做什么**。
+
+<KeywordTable
+  mode="trend"
+  rows={[
+    { keyword: "vibe coding 安全债 / AI 生成代码漏洞", volume: "high", growth: "WebSearch 多源实锤 · 未找到可核对来源", region: "中英双圈", note: "本周第一;Veracode 45% 含 OWASP Top 10、Georgia Tech 单月 35 CVE、Moltbook 3 天泄 150 万 token、slopsquatting、MCP SDK 注入 20 万实例;'AI 写的代码安不安全/发布前怎么自查'中英通吃、正戳一把梭做产品的独立开发者" },
+    { keyword: "开源权重模型 GLM 5.2(换后端 / 本地部署)", volume: "high", growth: "154 HN + 6/16 发布 · [发布说明](https://z.ai/blog/glm-5.2)", region: "中英双圈", note: "智谱开源 744B/40B/1M/MIT;多个 coding 基准超 GPT-5.5、价格 1/6;OpenAI/Anthropic 兼容 endpoint,改 base URL 就能让 Claude Code 跑它;'GLM 5.2 vs Opus/本地部署/换后端'工程师长尾,穿透中英两圈的国产 AI 硬信号" },
+    { keyword: "本地 / 边缘小型 AI 模型", volume: "mid", growth: "275+67 HN + IEEE · [HN 讨论](https://news.ycombinator.com/item?id=48805624)", region: "英文圈", note: "AMD Ryzen AI Halo $4k 本地 AI 套件、Ternlight 7MB 浏览器 embedding、IEEE 小模型在弱网走红、CoMaps 离线地图;'笔记本能跑大模型吗/本地 7B 模型'是 GLM 本地化配套长尾" },
+    { keyword: "离线 / 非 AI / 自托管工具需求", volume: "mid", growth: "Reddit 100-220↑ 多帖 · 未找到可核对来源", region: "英文圈", note: "续 W26:零注册离线 PDF 编辑器 10 万下载(213↑)、自建非 AI logo 工具(87↑)、自托管 Obsidian 替代(224↑)、NAS vs 云存家庭照片;隐私 + 数据主权卖点,独立开发者工具横评/教程" },
+    { keyword: "在家全基因组测序(消费科技)", volume: "mid", growth: "238 HN + WebSearch · 未找到可核对来源", region: "英文圈", note: "厨房桌上用 Nanopore MinION 自测全基因组 + '给工程师的基因组学入门'(238);临床级 30X 跌破 $500、MyHeritage 转全基因组、市场 $373 亿→$939 亿;新兴消费科技 niche,信息型科普长尾稳" },
+    { keyword: "除湿机能不能降温(季节家居)", volume: "mid", growth: "pytrends rising 一串 · 当期搜索记录，无单独原文", region: "中英双圈", note: "'will a dehumidifier cool a room'一整串上升,续 W25 除湿防潮 / W26 高温;信息型门槛低,中英同款需求,赶盛夏窗口" },
+    { keyword: "无边界线割草机器人", volume: "mid", growth: "pytrends +300 · 当期搜索记录，无单独原文", region: "英文圈", note: "'best robot lawn mower without perimeter wire'+300;免布线是今年园艺硬需求,产品横评 affiliate,转化型" },
+    { keyword: "UGC creator 副业", volume: "mid", growth: "pytrends +30600 · 当期搜索记录，无单独原文", region: "英文圈", note: "'apply to be a ugc creator'暴涨 +30600;creator economy 门槛型副业,'怎么成为 UGC 创作者/怎么接单/薪资'信息型长尾" },
+    { keyword: "AI agent 操作 Office 文件", volume: "low", growth: "126 HN · [代码库](https://github.com/iOfficeAI/OfficeCLI)", region: "全球", note: "OfficeCLI:让 AI agent 读写 Word/Excel/PPT;'ai 自动处理 excel/让 ai 改 word'办公自动化,工程师 + 效率受众" },
+    { keyword: "确定性 AI vs LLM 执行引擎", volume: "low", growth: "HN 双帖 · [HN 原帖](https://news.ycombinator.com/item?id=48812489)", region: "全球", note: "'不是所有事都该花 token'+'LLM 不该当默认执行引擎';AI 可靠性 / 何时别用 LLM 的观点+工程长文,讨论高交易低" },
+    { keyword: "预测市场 Kalshi", volume: "mid", growth: "X #1 + pytrends · 当期搜索记录，无单独原文", region: "英文圈", note: "Kalshi 登 X 趋势第一 + pytrends 'kalshi/trump prediction market'上升;'预测市场怎么玩/Kalshi 合法吗'观望,监管+博彩噪音高,标注观察不建站" },
+    { keyword: "「还要不要学编程」(就业焦虑)", volume: "low", growth: "101 HN + Ramp/Apollo · [HN 讨论](https://news.ycombinator.com/item?id=48810439)", region: "全球", note: "HN'学编程仍值得(101)'对上'企业采用 AI 后反而多招人''AI 的 ROI 在科技行业外跑道更长';观点+职业规划长文,呼应就业雷达线" },
+  ]}
+/>
+
+## 数据源与盲区
 
 **本期实际跑通的源**:
 
@@ -49,27 +120,14 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
 
 带着这三条往下看。
 
-## 本周 12 个机会窗口(跨 9 个领域)
+## 看完可以马上做的一件事
 
-下表 12 行,按「领域多样性 + 信号强度」排序——**不**按单一增长率排,因为不同数据源的"增长"含义不同(HN 是票数 / 评论、pytrends 是 rising 指数、百度是热度、autocomplete 是成熟度、WebSearch 是引用强度)。每行的「备注」列告诉你**这个机会窗口适合做什么**。
+打开本期第一个选题，按它给出的搜索入口，先列出准备核对的 3 个来源。来源对不上的句子先不写进正文。
 
-<KeywordTable
-  mode="trend"
-  rows={[
-    { keyword: "vibe coding 安全债 / AI 生成代码漏洞", volume: "high", growth: "WebSearch 多源实锤", region: "中英双圈", note: "本周第一;Veracode 45% 含 OWASP Top 10、Georgia Tech 单月 35 CVE、Moltbook 3 天泄 150 万 token、slopsquatting、MCP SDK 注入 20 万实例;'AI 写的代码安不安全/发布前怎么自查'中英通吃、正戳一把梭做产品的独立开发者" },
-    { keyword: "开源权重模型 GLM 5.2(换后端 / 本地部署)", volume: "high", growth: "154 HN + 6/16 发布", region: "中英双圈", note: "智谱开源 744B/40B/1M/MIT;多个 coding 基准超 GPT-5.5、价格 1/6;OpenAI/Anthropic 兼容 endpoint,改 base URL 就能让 Claude Code 跑它;'GLM 5.2 vs Opus/本地部署/换后端'工程师长尾,穿透中英两圈的国产 AI 硬信号" },
-    { keyword: "本地 / 边缘小型 AI 模型", volume: "mid", growth: "275+67 HN + IEEE", region: "英文圈", note: "AMD Ryzen AI Halo $4k 本地 AI 套件、Ternlight 7MB 浏览器 embedding、IEEE 小模型在弱网走红、CoMaps 离线地图;'笔记本能跑大模型吗/本地 7B 模型'是 GLM 本地化配套长尾" },
-    { keyword: "离线 / 非 AI / 自托管工具需求", volume: "mid", growth: "Reddit 100-220↑ 多帖", region: "英文圈", note: "续 W26:零注册离线 PDF 编辑器 10 万下载(213↑)、自建非 AI logo 工具(87↑)、自托管 Obsidian 替代(224↑)、NAS vs 云存家庭照片;隐私 + 数据主权卖点,独立开发者工具横评/教程" },
-    { keyword: "在家全基因组测序(消费科技)", volume: "mid", growth: "238 HN + WebSearch", region: "英文圈", note: "厨房桌上用 Nanopore MinION 自测全基因组 + '给工程师的基因组学入门'(238);临床级 30X 跌破 $500、MyHeritage 转全基因组、市场 $373 亿→$939 亿;新兴消费科技 niche,信息型科普长尾稳" },
-    { keyword: "除湿机能不能降温(季节家居)", volume: "mid", growth: "pytrends rising 一串", region: "中英双圈", note: "'will a dehumidifier cool a room'一整串上升,续 W25 除湿防潮 / W26 高温;信息型门槛低,中英同款需求,赶盛夏窗口" },
-    { keyword: "无边界线割草机器人", volume: "mid", growth: "pytrends +300", region: "英文圈", note: "'best robot lawn mower without perimeter wire'+300;免布线是今年园艺硬需求,产品横评 affiliate,转化型" },
-    { keyword: "UGC creator 副业", volume: "mid", growth: "pytrends +30600", region: "英文圈", note: "'apply to be a ugc creator'暴涨 +30600;creator economy 门槛型副业,'怎么成为 UGC 创作者/怎么接单/薪资'信息型长尾" },
-    { keyword: "AI agent 操作 Office 文件", volume: "low", growth: "126 HN", region: "全球", note: "OfficeCLI:让 AI agent 读写 Word/Excel/PPT;'ai 自动处理 excel/让 ai 改 word'办公自动化,工程师 + 效率受众" },
-    { keyword: "确定性 AI vs LLM 执行引擎", volume: "low", growth: "HN 双帖", region: "全球", note: "'不是所有事都该花 token'+'LLM 不该当默认执行引擎';AI 可靠性 / 何时别用 LLM 的观点+工程长文,讨论高交易低" },
-    { keyword: "预测市场 Kalshi", volume: "mid", growth: "X #1 + pytrends", region: "英文圈", note: "Kalshi 登 X 趋势第一 + pytrends 'kalshi/trump prediction market'上升;'预测市场怎么玩/Kalshi 合法吗'观望,监管+博彩噪音高,标注观察不建站" },
-    { keyword: "「还要不要学编程」(就业焦虑)", volume: "low", growth: "101 HN + Ramp/Apollo", region: "全球", note: "HN'学编程仍值得(101)'对上'企业采用 AI 后反而多招人''AI 的 ROI 在科技行业外跑道更长';观点+职业规划长文,呼应就业雷达线" },
-  ]}
-/>
+## 原文保留
+
+<details>
+<summary>原文保留：国内 vs 国外:中文圈本周被赛事+汛情占满,唯一穿透两圈的是 GLM 5.2</summary>
 
 ## 国内 vs 国外:中文圈本周被赛事+汛情占满,唯一穿透两圈的是 GLM 5.2
 
@@ -108,6 +166,11 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
   }}
 />
 
+</details>
+
+<details>
+<summary>原文保留：三个数据陷阱(每个对应一条「不要做」)</summary>
+
 ## 三个数据陷阱(每个对应一条「不要做」)
 
 ### 陷阱 1:增长率最高的,SEO 价值往往最低
@@ -131,6 +194,11 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
 - **每个数据源都有盲区**:本周 Google RSS + X 双双 403,只靠 HN(技术圈)+ 百度(大陆主流)+ pytrends(英文搜索)+ Reddit(独立开发)四个池子交叉。单一数据源 = 偏狭世界观。
 
 **判断标准**:做新 niche 之前至少跨 3 个数据源验证。本周进 SEO 候选清单的词,我都在 HN / 百度 / autocomplete / pytrends / Reddit 至少 2-3 个池子里交叉看过,且对最硬的两条(vibe coding 安全债、GLM 5.2)做了 WebSearch 事实核查。
+
+</details>
+
+<details>
+<summary>原文保留：长尾词清单</summary>
 
 ## 26 个可立刻动手的 SEO 长尾词(跨 9 个领域)
 
@@ -174,6 +242,11 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
   ]}
 />
 
+</details>
+
+<details>
+<summary>原文保留：下期(W28)会扩到什么</summary>
+
 ## 下期(W28)会扩到什么
 
 每周会在这个池子里加一个新数据源,这样雷达半年后会变得**比 ahrefs 免费版更全面**(因为接的是大陆中文池子 + 跨领域种子词):
@@ -185,6 +258,8 @@ cover_image: /blog-covers/niche-radar-2026-07-07.png
 **想看具体 niche 的可以留言**——如果三个人以上提到同一个 niche,下一期会专门做一个深挖。本周呼声最高的候选我已经标好:**vibe coding 安全债自查**(中英通吃、中文圈空白、正戳独立开发者)和**GLM 5.2 换后端省钱**(国产开源、改个 base URL 就能省 5/6 的钱)。
 
 上一期 [W26 欧洲高温→中国便携空调卖爆专题](/blog/niche-radar-2026-06-29) 在这——上期的离线/隐私线,本周被「vibe coding 安全债 + 自托管工具」接了下去。每周一更新,把这篇加个书签,W28 见。
+
+</details>
 
 <FeaturePick>
 

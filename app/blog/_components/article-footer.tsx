@@ -78,7 +78,7 @@ export function ArticleFooter() {
       <div className="text-center mt-10">
         <Link
           href="/blog"
-          className="inline-block text-[11px] font-bold tracking-[0.22em] uppercase hover:underline"
+          className="inline-block text-[12px] font-bold tracking-[0.12em] hover:underline"
           style={{ color: "var(--ink-muted)" }}
         >
           ← 返回博客列表

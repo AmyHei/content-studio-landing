@@ -11,7 +11,7 @@ export function TLDR({ children }: { children: React.ReactNode }) {
   return (
     <aside className="not-prose my-10 relative">
       <div
-        className="absolute -top-2.5 left-6 z-10 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.22em] uppercase"
+        className="absolute -top-2.5 left-6 z-10 px-2.5 py-0.5 text-[12px] font-semibold tracking-[0.12em]"
         style={{
           background: "var(--paper)",
           color: "var(--accent)",
