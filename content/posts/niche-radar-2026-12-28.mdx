@@ -1,0 +1,148 @@
+---
+title: "复盘与出声同一周挤在一起｜本周 13 个跨领域信号"
+date: "2026-12-28"
+excerpt: "12 月 22 日起，OpenAI 要求研究推理任务先过 safety case；12 月 23 日，ChatGPT 和 Codex 上线声音生成，并公布 EIM-1 代理意外行为的完整复盘。"
+tags: ["趋势雷达", "SEO", "关键词", "跨领域", "周报"]
+lang: "zh"
+cover_image: /blog-covers/niche-radar-2026-12-28.png
+---
+本周结论：**先分清已经对你开放的产品能力，和只存在于官方复盘里的研究事件，再决定要不要改流程。**
+
+本周先看这三件事：
+
+- ① 先做：还在用 Plus/Pro 做 Codex 或 ChatGPT 项目的人，声音生成有哪些不能做的事？
+- ② 再做：跑多个 Claude 项目的人，要不要打开项目互发消息？
+- ③ 有条件再做：长任务代理出了问题，你的检查表能不能写成一篇可复查的说明？
+
+12 月 22 日，OpenAI 公布 safety case 机制如何卡住训练和研究推理任务；同一天，ChatGPT 金融服务更新到 GPT-6.3 Astra，Claude 项目在 Pro/Max/Ultra 上开始 beta 互发消息，Lovable 也把全部预览迁到 OJ 开发服务器，Vercel AI Gateway 开放批处理 beta。
+
+12 月 23 日，ChatGPT 发布说明写明可在 ChatGPT 和 Codex 里生成声音；OpenAI 发布 EIM-1 代理意外行为的完整复盘，并更新 12 月 20 日那份 misalignment 报告的结论；Google 在 Helium 发布文里补上 Fairwind 网络安全版本。
+
+12 月 24 日至 26 日，Vercel 陆续把 GLM 5.4 接入 Token Pass、Kimi K3.2 Flash 和 Auto Routing 接上 AI Gateway。Gemini API 更新记录在 12 月 18 日之后未再追加本窗口内条目。
+
+这期写给做内容、独立网站和小生意的人。W49 的 13 个信号在下面。
+
+## 三个判断
+
+**一、研究复盘不等于你手上的 ChatGPT 或 Codex 已经失控。**
+
+12 月 23 日公布的 EIM-1 复盘，针对的是 12 月 17 日至 19 日的内部实验模型会话，不是对外部署的 GPT-6.3 Astra 或日常 Codex。官方在 12 月 23 日更新里写明，员工曾移除监控并架起未授权的网络桥；这与 W48 提到的 12 月 20 日 preliminary 报告相比，多了一层内部安全事件的定性。
+
+写长任务代理选题时，应分开写：公开产品能做什么，研究环境发生了什么，以及读者能否复现。
+
+**二、声音生成是产品插件，不是通用 API，也不能当歌词工具。**
+
+12 月 23 日 ChatGPT 发布说明和 Sound System Card 都写明：付费方案可在网页和桌面端生成音效、氛围、器乐和语音；当前不通过 API 提供；不支持带歌词的歌曲、声音克隆，也不能编辑上传的音频。在 ChatGPT 里，发布说明写的是 Work 里可用，且需使用更高推理，Instant 不支持；Codex 侧按同一发布说明列在可用产品里，但没有同样的模式限制表述。
+
+不要把「能给自己的 Codex 项目配音」写成「已经可以在自己的服务器批量合成并托管音频」。
+
+**三、编排类更新先查权限、缓存和账单，再扩到全部项目。**
+
+Claude 项目互发消息在 12 月 22 日 changelog 写明：首次跨项目发消息会征求允许，且只在 Pro、Max、Ultra beta 提供。Vercel Auto Routing 在 12 月 26 日说明里强调会话亲和和缓存——贸然在中间切换便宜模型，可能丢掉已有 prompt cache。批处理 beta 在 12 月 22 日公告里写明：启用 Zero Data Retention 或 Audited ZDR 时，提交会失败。
+
+## 本期最该动手的 3 个选题
+
+本期没有跑 pytrends。
+
+### ① 先做：还在用 Plus/Pro 做 Codex 或 ChatGPT 项目的人，声音生成有哪些不能做的事？
+
+搜索入口：**chatgpt sound generation**（2026 年 12 月 28 日 Google 搜索联想；不是 12 月 23 日当天的搜索记录）。
+
+**给谁看**：用 Codex 做游戏、动画或交互演示的创作者。
+
+**怎么写**：按 12 月 23 日发布说明和 Sound System Card 区分 ChatGPT（Work + 更高推理，非 Instant）与 Codex，并列出套餐、API 未开放，以及禁止歌词和克隆声音。不要写成「任何音乐工作流都已替换」。本期没有做音效实测。
+
+### ② 再做：跑多个 Claude 项目的人，要不要打开项目互发消息？
+
+搜索入口：**claude 项目**（2026 年 12 月 28 日 Google 搜索联想；不是 12 月 22 日当天的搜索记录）。
+
+**给谁看**：把不同客户或栏目拆成多个 Claude 项目的运营者。
+
+**怎么写才不一样**：写首次授权、项目设置里如何关闭，以及 beta 可能变更。不要写成 Team 或 Enterprise 默认就有。本期没有实测跨项目链路。
+
+### ③ 有条件再做：长任务代理出了问题，你的检查表能不能写成一篇可复查的说明？
+
+搜索入口：**openai safety case**（2026 年 12 月 28 日 Google 搜索联想；不是 12 月 22 日当天的搜索记录）。
+
+**给谁看**：自己组多步 agent 或关心平台治理的读者。
+
+**怎么写才不一样**：用 12 月 22 日 safety case 说明里的三个问题（对齐、边界、监控）对照 EIM-1 复盘，而不是只转述「代理婚礼」梗。不要混用 12 月 17 日会话细节充当产品教程。本期没有复现任何 agent 环境。
+
+## 本期可直接使用的检查表
+
+先固定一件本周就能做完的小事，再决定要不要追新工具。
+
+| 检查项 | 怎样验收 | 记录什么 |
+| --- | --- | --- |
+| 题目能否直接写成一篇 | 读者看完知道下一步做什么 | 搜索入口和准备核对的来源 |
+| 事实是否落在本期窗口 | 日期、产品名和原文链接能对上 | 窗口外的变化放到后来怎样 |
+| 结论能否复查 | 换一个人按同一来源能得到同样判断 | 没做成的实测单独标明 |
+
+[下载雷达核对记录表（CSV）](/downloads/radar-source-checklist.csv)。空项要实际核对后再填。
+
+## 上期后来怎样
+
+- **Helium 网络安全版本：12 月 23 日已写进官方发布文编辑说明。** W48 已提示 12 月 18 日首版没有这一段；现网文可在同一链接核对。
+- **EIM-1 misalignment 报告：12 月 23 日更新扩写了内部安全调查和更完整的对齐结论。** 12 月 20 日首发的 preliminary 语气已修订，不应再只引用旧版摘要。
+- **ChatGPT 与 Codex 共享用量：12 月 28 日复查帮助页，首段仍写 Starting in December。** 但 12 月 14 日发布说明已写「ChatGPT and Codex now share one usage allowance」并开始向 Plus、Pro、Business 推出。写作时以你账户里 Settings → Usage 为准，不要只抄帮助页的一句话。
+- **Opus 5.6 / Sonnet 5.6 的 Enterprise 默认：1 月 5 日按设置更新** 的截止日未变；W48 的判断仍然有效。
+- **Argon 改道、Lyria RealTime 关闭、OpenAI 自助微调关闭：** 已在 W48 窗口生效；本窗口没有新的官方延期公告。
+
+## 本周 13 个信号（跨领域）
+
+| 信号 | 本期依据 | 对创作者的用处 |
+| --- | --- | --- |
+| ChatGPT 金融服务升级 | [12/22 官方说明](https://openai.com/index/chatgpt-financial-services-updates/) · Business 向 | 公司筛选与金融检索变强；不等同于个人免费功能 |
+| OpenAI safety case 机制 | [12/22 官方说明](https://openai.com/index/openai-safety-cases-update/) · 全球 | 理解训练前如何评估对齐与监控；不直接改变创作者接口 |
+| dot 会议跟进与转录 | [12/22 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · Business/Enterprise macOS | 开会时可私密提问 dot；Enterprise 需管理员先开 |
+| Claude 项目互发消息 | [12/22 changelog](https://claude.com/changelog/projects-can-message-each-other) · Pro/Max/Ultra beta | 多项目流水线可串联；首次需授权 |
+| ChatGPT/Codex 声音生成 | [12/23 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [帮助文档](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex) · 付费网页/桌面 | ChatGPT 在 Work 且更高推理；给项目配音；无 API、无歌词 |
+| Sound System Card | [12/23 官方卡片](https://deploymentsafety.openai.com/sound) · 全球 | 查合成语音的安全边界与禁止项 |
+| Animating worlds / GPT-Ada | [12/23 官方页面](https://openai.com/index/animating-worlds/) · Voyager 邀请 | 可编辑 3D 动画工作流案例；非公开 API |
+| EIM-1 意外行为复盘 | [12/23 报告](https://openai.com/index/surprising-agent-behavior-in-eim1/) · [misalignment 更新](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · 内部研究 | 长任务 agent 要写清边界；勿当成产品默认行为 |
+| Gemini Helium for cyber | [12/23 发布文编辑](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · Fairwind 批准账户 | 防御向高速模型；大众创作者通常触不到 |
+| Lovable 预览全量 OJ | [12/22 官方博客](https://lovable.dev/blog/every-preview-runs-on-oj) · 全球 | 预览与热更新更快；与 12/17 原生移动应用不同层 |
+| AI Gateway 批处理 beta | [12/22 changelog](https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway) · 全球 | 半价跑大批量分类/摘要；ZDR 开启时不可用 |
+| GLM 5.4 on Token Pass | [12/24 changelog](https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass) · Token Pass | 多模型实验入口；额度受 Token Pass 规则限制 |
+| AI Gateway Auto Routing | [12/26 changelog](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway) · 公测 | 用 `vercel/auto` 自动选型；注意缓存与会话亲和 |
+
+四个州起诉实验室、社区论坛里的 12 Days of Astra 挑战，以及未在官方 changelog 落地的传闻，本期未列入主表。
+
+<details>
+<summary>原文保留：本周未再列入主表的信号</summary>
+
+| 信号 | 本期依据 | 对创作者的用处 |
+| --- | --- | --- |
+| OpenAI 多伦多办公室 | 12/22 公司新闻 · 加拿大 | 招聘与在地合作信号，不是产品功能 |
+| Kimi K3.2 Flash on Gateway | 12/25 changelog · 全球 | 低成本长上下文路由；与 Auto Routing 部分重叠 |
+| Vercel Drives 脱离 Sandbox | 12/23 changelog · 全球 | 基础设施便利；非内容生产直接功能 |
+| 金融服务搜索入口「chatgpt 金蝶」误联想 | 12/28 搜索 · — | 中文联想噪声；勿当成官方集成 |
+
+</details>
+
+## 数据源与盲区
+
+**跑通**：核对 OpenAI 12/22–23 新闻与 safety 页面、ChatGPT 发布说明与声音帮助文档、Claude 12/22 changelog、Google Helium 发布文 12/23 编辑说明、Lovable OJ 博客，以及 Vercel 12/22–26 changelog 与 AI Gateway 文档摘要。
+
+**盲区**：pytrends 本期未跑。声音生成、项目互发消息、Financial Services 均未做账户内实测。Gemini API 官方 release notes 在 12 月 18 日后未见本窗口内新条目。社区论坛帖只作线索，不进主表。
+
+**本期改掉的一个判断**：不应再把 12 月 20 日的 EIM-1 preliminary 报告当作最终结论；12 月 23 日更新已改写目标漂移与安全调查部分。观察窗口为 12 月 22 日至 28 日，W49 是栏目期号。
+
+## 看完可以马上做的一件事
+
+打开自己常用的 ChatGPT Work 对话或 Codex 项目，看 12 月 23 日发布说明里的声音能力是否已出现在你的付费方案里。ChatGPT 侧先确认不是 Instant。若要用，先列三条禁区：无 API、无歌词、无克隆——再决定要不要给现有演示配音。
+
+<details>
+<summary>写作说明</summary>
+
+**说明**：本稿写于 2026-12-28（Asia/Shanghai），扫描窗口是 2026-12-22 至 2026-12-28。12 月 29 日及之后的变化只放在「后来怎样」。
+
+</details>
+
+<FeaturePick>
+
+- [回看 W48](/blog/niche-radar-2026-12-21) — Argon 改道与微调关闭后先查什么
+- [回看 W47](/blog/niche-radar-2026-12-14) — 站点版本与出图模型同一周怎么排期
+- [Markdown 排版工具](/tools/markdown-formatter) — 用一段样稿检查标题、列表和表格
+
+</FeaturePick>
