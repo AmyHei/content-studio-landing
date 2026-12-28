@@ -32,7 +32,7 @@ cover_image: /blog-covers/niche-radar-2026-12-28.png
 
 **二、声音生成是产品插件，不是通用 API，也不能当歌词工具。**
 
-12 月 23 日 ChatGPT 发布说明和 Sound System Card 都写明：付费方案可在网页和桌面端生成音效、氛围、器乐和语音；当前不通过 API 提供；不支持带歌词的歌曲、声音克隆，也不能编辑上传的音频。12 月 23 日发布说明还要求 ChatGPT 侧使用更高推理模式。
+12 月 23 日 ChatGPT 发布说明和 Sound System Card 都写明：付费方案可在网页和桌面端生成音效、氛围、器乐和语音；当前不通过 API 提供；不支持带歌词的歌曲、声音克隆，也不能编辑上传的音频。在 ChatGPT 里，发布说明写的是 Work 里可用，且需使用更高推理，Instant 不支持；Codex 侧按同一发布说明列在可用产品里，但没有同样的模式限制表述。
 
 不要把「能给自己的 Codex 项目配音」写成「已经可以在自己的服务器批量合成并托管音频」。
 
@@ -50,7 +50,7 @@ Claude 项目互发消息在 12 月 22 日 changelog 写明：首次跨项目发
 
 **给谁看**：用 Codex 做游戏、动画或交互演示的创作者。
 
-**怎么写**：按 12 月 23 日发布说明和 Sound System Card 列出套餐、推理模式、API 未开放，以及禁止歌词和克隆声音。不要写成「任何音乐工作流都已替换」。本期没有做音效实测。
+**怎么写**：按 12 月 23 日发布说明和 Sound System Card 区分 ChatGPT（Work + 更高推理，非 Instant）与 Codex，并列出套餐、API 未开放，以及禁止歌词和克隆声音。不要写成「任何音乐工作流都已替换」。本期没有做音效实测。
 
 ### ② 再做：跑多个 Claude 项目的人，要不要打开项目互发消息？
 
@@ -94,14 +94,14 @@ Claude 项目互发消息在 12 月 22 日 changelog 写明：首次跨项目发
 | --- | --- | --- |
 | ChatGPT 金融服务升级 | [12/22 官方说明](https://openai.com/index/chatgpt-financial-services-updates/) · Business 向 | 公司筛选与金融检索变强；不等同于个人免费功能 |
 | OpenAI safety case 机制 | [12/22 官方说明](https://openai.com/index/openai-safety-cases-update/) · 全球 | 理解训练前如何评估对齐与监控；不直接改变创作者接口 |
-| dot 会议跟进与转录 | [12/22 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · Business/Enterprise macOS | 开会时可私密提问 dot；需管理员先开 |
+| dot 会议跟进与转录 | [12/22 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · Business/Enterprise macOS | 开会时可私密提问 dot；Enterprise 需管理员先开 |
 | Claude 项目互发消息 | [12/22 changelog](https://claude.com/changelog/projects-can-message-each-other) · Pro/Max/Ultra beta | 多项目流水线可串联；首次需授权 |
-| ChatGPT/Codex 声音生成 | [12/23 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [帮助文档](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex) · 付费网页/桌面 | 给交互项目配音；无 API、无歌词 |
+| ChatGPT/Codex 声音生成 | [12/23 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [帮助文档](https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex) · 付费网页/桌面 | ChatGPT 在 Work 且更高推理；给项目配音；无 API、无歌词 |
 | Sound System Card | [12/23 官方卡片](https://deploymentsafety.openai.com/sound) · 全球 | 查合成语音的安全边界与禁止项 |
 | Animating worlds / GPT-Ada | [12/23 官方页面](https://openai.com/index/animating-worlds/) · Voyager 邀请 | 可编辑 3D 动画工作流案例；非公开 API |
 | EIM-1 意外行为复盘 | [12/23 报告](https://openai.com/index/surprising-agent-behavior-in-eim1/) · [misalignment 更新](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) · 内部研究 | 长任务 agent 要写清边界；勿当成产品默认行为 |
 | Gemini Helium for cyber | [12/23 发布文编辑](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) · Fairwind 批准账户 | 防御向高速模型；大众创作者通常触不到 |
-| Lovable 预览全量 OJ | [12/22 官方博客](https://lovable.dev/blog/every-lovable-preview-now-runs-on-oj) · 全球 | 预览与热更新更快；与 12/17 原生移动应用不同层 |
+| Lovable 预览全量 OJ | [12/22 官方博客](https://lovable.dev/blog/every-preview-runs-on-oj) · 全球 | 预览与热更新更快；与 12/17 原生移动应用不同层 |
 | AI Gateway 批处理 beta | [12/22 changelog](https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway) · 全球 | 半价跑大批量分类/摘要；ZDR 开启时不可用 |
 | GLM 5.4 on Token Pass | [12/24 changelog](https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass) · Token Pass | 多模型实验入口；额度受 Token Pass 规则限制 |
 | AI Gateway Auto Routing | [12/26 changelog](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway) · 公测 | 用 `vercel/auto` 自动选型；注意缓存与会话亲和 |
@@ -130,7 +130,7 @@ Claude 项目互发消息在 12 月 22 日 changelog 写明：首次跨项目发
 
 ## 看完可以马上做的一件事
 
-打开自己常用的 ChatGPT 或 Codex 项目，看 12 月 23 日发布说明里的声音能力是否已出现在你的付费方案里。若要用，先列三条禁区：无 API、无歌词、无克隆——再决定要不要给现有演示配音。
+打开自己常用的 ChatGPT Work 对话或 Codex 项目，看 12 月 23 日发布说明里的声音能力是否已出现在你的付费方案里。ChatGPT 侧先确认不是 Instant。若要用，先列三条禁区：无 API、无歌词、无克隆——再决定要不要给现有演示配音。
 
 <details>
 <summary>写作说明</summary>
